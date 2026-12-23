@@ -173,8 +173,10 @@ header #project{display:flex;align-items:center;gap:6px;margin-right:auto;border
 .drawer .tiles .tile{white-space:normal;overflow-wrap:anywhere;text-align:left}
 .drawer .tiles .tile img{flex:none}
 body{overflow-x:clip}section.drawer{max-width:calc(100% - 10px)}@keyframes slideIn{from{transform:translateX(5px);opacity:0}}
+#settings .projectMenu{display:grid;gap:5px;margin:14px 0 8px}#settings .projectMenu button{margin:0;white-space:normal}
+#settings #version{margin:10px 0;font-size:13px}
 </style>
-<header><button id=project aria-label="Люмен · Настройки и обновления" onclick="settingsDialog.showModal()"><em></em><strong>Люмен</strong><span id=release>1.0 ☰</span></button><button id=quickLogo aria-label="Избранное" hidden>★</button><button id=u aria-label="Отменить" onclick="back()" disabled>↶</button><button id=r aria-label="Повторить" onclick="forward()" disabled>↷</button><button class=on id=out disabled onclick="showExport()">Экспорт</button></header>
+<header><button id=project aria-label="Люмен · Настройки и обновления" onclick="settingsDialog.showModal()"><em></em><strong>Люмен</strong><span id=release>1.0.1 ☰</span></button><button id=quickLogo aria-label="Избранное" hidden>★</button><button id=u aria-label="Отменить" onclick="back()" disabled>↶</button><button id=r aria-label="Повторить" onclick="forward()" disabled>↷</button><button class=on id=out disabled onclick="showExport()">Экспорт</button></header>
 <main><article id=start><i></i><h2>Начните с фотографии</h2><p>Обработка прямо на устройстве</p><label for=file>＋ Открыть фото</label><button id=startProjects>Мои проекты</button><small style="margin-top:12px" id="offline">Для офлайн-режима откройте сайт по HTTPS</small></article><canvas hidden></canvas><canvas id=guide hidden></canvas></main><div id=hud hidden><button id=view>Холст</button><button id=fit aria-label="Сбросить масштаб холста">100%</button><button id=selButton>◌ Выделить</button><button id=compare aria-label="Удерживать для сравнения с началом сеанса">До</button><button id=fold>⌄</button><button id=expand>⛶</button></div>
 <input hidden type=file accept="image/*" id=file>
 <small id=info>Слои · Маски · Цветокоррекция</small><small id=saved hidden></small><section hidden></section><footer hidden></footer>
@@ -188,10 +190,15 @@ body{overflow-x:clip}section.drawer{max-width:calc(100% - 10px)}@keyframes slide
 <input type=search id=toolSearch placeholder="Найти инструмент" aria-label="Найти инструмент"><div id=dockLine hidden></div><small id=quickHelp role=status></small><div id=quickGrid></div>
 <div class=quickBottom><button id=quickEdit>Настроить</button><button id=quickReset hidden>По умолчанию</button></div>
 </dialog>
-<dialog id=settings><b>ЛЮМЕН · 1.0</b><p id=version>Проверка обновлений доступна онлайн.</p>
+<dialog id=settings><b>ЛЮМЕН · 1.0.1</b><div class=projectMenu>
+<button id=openPhoto class=on>Открыть новое фото</button>
+<input hidden id=menuPhoto type=file accept="image/*">
+<button id=openBlank>Создать пустой холст</button>
+<button id=closeWork disabled>Закрыть текущий проект</button>
+</div><p id=version>Проверка обновлений доступна онлайн.</p>
 <nav>Импорт<select id=importSize><option value=2048>До 2048 px</option><option value=4096>До 4096 px</option></select></nav><small>Для новых фото. 4096 требует больше памяти, особенно при работе со слоями.</small><button id=check>Проверить обновления</button>
 <button class=on id=fresh>Мои проекты</button><button id=timeTravel>История</button><button id=saveWork>Сохранить .lumen</button>
-<a hidden id=workLink></a><details><summary>Что нового в 1.0</summary>В «Слоях» появились коррекции, блокировка и обтравка. В «Монтаже» — линейки, привязка и свечение. В «Цвете» — автокоррекция и оптика. Нажмите ★ для поиска и настройки панели. Удерживайте «До» для сравнения с началом сеанса.</details>
+<a hidden id=workLink></a><details><summary>Что нового в 1.0.1</summary>Открывайте фото отдельным проектом, создавайте холст или закрывайте работу прямо из меню. Закрытые работы остаются в «Моих проектах».</details>
 <button class=on onclick="settingsDialog.close()">Готово</button></dialog>
 <dialog id=aiProgress><b>Выделение · MediaPipe</b><p>Загружаем модель и обрабатываем фото на устройстве…</p><button onclick="this.closest('dialog').close()">Отменить</button></dialog><dialog id=warpBox><b>Перспектива и изгиб</b>
 <canvas id=warpPreview></canvas>
@@ -201,7 +208,7 @@ body{overflow-x:clip}section.drawer{max-width:calc(100% - 10px)}@keyframes slide
 <div class=managerTop><b>Мои проекты</b><button onclick="libraryDialog.close()">Закрыть</button></div>
 <div class=actions><label for=newPhoto>＋ Из фото</label><label for=transfer>Открыть .lumen</label></div>
 <input hidden id=newPhoto type=file accept="image/*"><input hidden id=transfer type=file>
-<details><summary>Создать холст</summary>
+<details id=blankOptions><summary>Создать холст</summary>
 <input type=text id=workName placeholder="Название работы" maxlength=60>
 <nav><input aria-label="Ширина" id=workWidth type=number min=1 max=4096 value=1080> × <input aria-label="Высота" id=workHeight type=number min=1 max=4096 value=1350></nav>
 <label class=whiteOption><input type=checkbox id=whiteCanvas> Белый фон</label>
@@ -1991,6 +1998,7 @@ quickEdit.onclick=()=>{
 quickReset.onclick=()=>{quickDraft=quickDefaults.slice();paintQuick()}
 $('#quickExit').onclick=()=>quickBox.close()
 function layout(){
+ $('#closeWork').disabled=!layers.length
  quickLogo.hidden=false
 
  hud.hidden=false
@@ -2500,7 +2508,7 @@ function makeCard(m){
  const copy=await recoverCopy(m.id);await openProject(copy)
  })
  control(actions,'Удалить',async()=>{
- if(m.id===projectId)return alert('Сначала откройте другую работу или создайте новый холст.')
+ if(m.id===projectId)return alert('Сначала закройте проект через меню «Люмен».')
  if(!confirm('Удалить проект «'+m.name+'» с устройства? Это нельзя отменить.'))return
  await writeEntries([['work:'+m.id,null],['meta:'+m.id,null],['recovery:'+m.id,null]]);await showProjects()
  })
@@ -2529,7 +2537,7 @@ $('#createCanvas').onclick=()=>runTask(async()=>{
  if($('#whiteCanvas').checked){const b=a.getContext('2d');b.fillStyle='white';b.fillRect(0,0,w,h)}
  hideLibrary();displayProject(canvasData(w,h,$('#workName').value),[blankLayer(a)])
 })
-$('#newPhoto').onchange=async e=>{
+$('#menuPhoto').onchange=$('#newPhoto').onchange=async e=>{
  const photo=e.target.files[0];e.target.value=''
  if(!photo)return
  await runTask(async()=>{
@@ -2542,7 +2550,43 @@ $('#newPhoto').onchange=async e=>{
  }finally{URL.revokeObjectURL(src)}
  })
 }
-$('#fresh').onclick=$('#startProjects').onclick=()=>runTask(showProjects)
+
+$('#fresh').onclick=$('#startProjects').onclick=()=>{
+ $('#blankOptions').open=false;runTask(showProjects)
+}
+$('#openPhoto').onclick=()=>{if(!loading&&!busy)$('#menuPhoto').click()}
+$('#openBlank').onclick=()=>runTask(async()=>{
+ $('#blankOptions').open=true
+ $('#workName').value=''
+ await showProjects()
+ libraryDialog.scrollTop=0
+})
+async function closeWork(){
+ if(!layers.length)return
+ if(stroke||drag||pendingAI||touches.size)throw Error('Сначала завершите текущее действие.')
+ stopBefore()
+ await ensureSaved()
+ if(!projectId||!(await readKey('meta:'+projectId)))throw Error('Не удалось подтвердить сохранение проекта. Работа остаётся открытой.')
+ await writeEntries([['current',null]])
+ clearTimeout(timer);rev=written=0
+ if(nextDraw)cancelAnimationFrame(nextDraw)
+ if(frame)cancelAnimationFrame(frame)
+ frame=nextDraw=0;changed=false;base=null
+ projectId=projectName='';layers=[];past=[];future=[];seq=idx=mode=0
+ historyTitle='Начало сеанса';lastGrade=clip=source=null;selecting=true
+ folderFilter=caption='';linked=folded=expanded=viewOnly=pipette=false
+ measureId=0;resetCrop();restoreMemory(null);resetView()
+ if(baseline)baseline.width=0
+ baseline=null;tmp.width=guide.width=c.width=0
+ c.hidden=guide.hidden=panel.hidden=bar.hidden=hud.hidden=quickLogo.hidden=statusText.hidden=true
+ panel.innerHTML=bar.innerHTML=''
+ $('#out').disabled=$('#closeWork').disabled=true
+ $('#workLink').hidden=true;$('#info').textContent='Слои · Маски · Цветокоррекция'
+ stage.classList.remove('editing');document.body.classList.remove('expanded','quiet')
+ $('#start').hidden=false;buttons();hideLibrary()
+}
+$('#closeWork').onclick=()=>runTask(closeWork)
+
 
 function bundle(data){
  const chunks=[],meta={format:'Lumen',version:1,name:data.name,width:data.width,height:data.height,idx:data.idx,seq:data.seq,layers:[]}
@@ -2653,7 +2697,7 @@ function offer(){
  if(!reg.waiting)return
  versionLabel.textContent='Новая версия готова. Сохраните результат перед перезапуском.'
  check.textContent='Обновить и перезапустить'
- $('#release').textContent='1.0 ↑'
+ $('#release').textContent='1.0.1 ↑'
 }
 function watch(){
  const worker=reg.installing
@@ -2672,7 +2716,7 @@ check.onclick=async()=>{
  }
  try{
  versionLabel.textContent='Проверяем…';await reg.update()
- versionLabel.textContent=reg.installing?'Загружаем обновление…':'Установлена актуальная версия 1.0'
+ versionLabel.textContent=reg.installing?'Загружаем обновление…':'Установлена актуальная версия 1.0.1'
  offer()
  }catch{versionLabel.textContent='Проверка не удалась. Проверьте интернет.'}
 }
