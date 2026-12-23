@@ -1,8 +1,8 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><link rel=manifest href=manifest.json><link rel="apple-touch-icon" href="icon180.png"><meta name="theme-color" content="#101114"><title>Люмен</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><link rel=manifest href=manifest.json><link rel="apple-touch-icon" href="icon180.png"><meta name="theme-color" content="#0b0a0f"><title>Люмен</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:850px;background:#101114;color:#eee;font:15px system-ui;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);--a:#d0fc88}header,nav,footer,section{display:flex;align-items:center;gap:5px;padding:9px}b{margin-right:auto;letter-spacing:2px}button,label{font:inherit;color:inherit;background:#26282e;border:none;padding:12px;border-radius:14px;cursor:pointer;white-space:nowrap}button:disabled{opacity:.35}.on,label{color:#151912;background:var(--a)}main{flex:1;min-height:100px;display:grid;place-items:center;background:#08090b;overflow:hidden;position:relative}canvas{position:absolute;max-width:100%;max-height:100%;touch-action:none;background:repeating-conic-gradient(#292a30 0 25%,#1b1c21 0 50%) 0/22px 22px}article{text-align:center;padding:18px}i{display:inline-block;width:80px;height:80px;border-radius:50%;background:linear-gradient(140deg,#ddffa7,#77c0ae 50%,#7964df);box-shadow:0 0 80px #9cc68735}p,small{color:#abb0bb}p{margin-bottom:34px}footer,section{overflow:auto}footer>*{flex:1;font-size:14px}section{display:block;max-height:35dvh}nav{overflow:auto;padding:4px}input{accent-color:var(--a);min-width:80px;flex:1}small{display:block;text-align:center;padding:7px}dialog{background:#202228;color:white;border:0;border-radius:20px}a{color:var(--a)}[hidden]{display:none}
+*{box-sizing:border-box}body{margin:auto;max-width:850px;background:#0b0a0f;color:#eee;font:15px system-ui;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);--a:#bd9bff}header,nav,footer,section{display:flex;align-items:center;gap:5px;padding:9px}b{margin-right:auto;letter-spacing:2px}button,label{font:inherit;color:inherit;background:#26282e;border:none;padding:12px;border-radius:14px;cursor:pointer;white-space:nowrap}button:disabled{opacity:.35}.on,label{color:#151912;background:var(--a)}main{flex:1;min-height:100px;display:grid;place-items:center;background:#08090b;overflow:hidden;position:relative}canvas{position:absolute;max-width:100%;max-height:100%;touch-action:none;background:repeating-conic-gradient(#292a30 0 25%,#1b1c21 0 50%) 0/22px 22px}article{text-align:center;padding:18px}i{display:inline-block;width:80px;height:80px;border-radius:50%;background:linear-gradient(140deg,#bd9bff,#77c0ae 50%,#7964df);box-shadow:0 0 80px #9cc68735}p,small{color:#abb0bb}p{margin-bottom:34px}footer,section{overflow:auto}footer>*{flex:1;font-size:14px}section{display:block;max-height:35dvh}nav{overflow:auto;padding:4px}input{accent-color:var(--a);min-width:80px;flex:1}small{display:block;text-align:center;padding:7px}dialog{background:#202228;color:white;border:0;border-radius:20px}a{color:var(--a)}[hidden]{display:none}
 
-body{--a:#c5fa95;background:#15171b;font-family:system-ui}
+body{--a:#bd9bff;background:#15171b;font-family:system-ui}
 header{padding:10px 12px}header b{font-size:14px;letter-spacing:1px}
 button,label{font-weight:550;font-size:14px;min-height:42px;cursor:pointer}
 header button{font-size:18px;min-width:40px;padding:8px}
@@ -20,7 +20,7 @@ footer button.on{color:var(--a);background:#293329}
 footer button:before{display:block;font-size:21px;line-height:24px;content:attr(data-icon)}
 .tile{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px}
 .tile img{width:43px;height:43px;object-fit:cover;border-radius:10px}
-#saved{padding:2px 4px 6px;font-size:11px;color:#b9d7ae}
+#saved{padding:2px 4px 6px;font-size:11px;color:#bd9bff}
 #settings{max-width:min(360px,94vw)}#settings button{margin:4px}
 #settings::backdrop,dialog::backdrop{background:#000a}
 @media(max-height:520px){header{padding:2px}footer button:before{display:none}footer button{min-height:32px}section{max-height:27dvh}#info,#saved{padding:1px}}
@@ -119,8 +119,43 @@ summary{cursor:pointer;padding:5px;color:var(--a)}
 #histogram{height:96px;background:linear-gradient(90deg,#101214,#35383b);border-radius:10px;overflow:hidden}
 #box nav button{flex:1}#link{overflow-wrap:anywhere;margin:10px}#link button{margin-top:10px}
 @media(max-width:365px){#hud button{min-width:28px;font-size:11px;padding-inline:3px}}
+
+body{--a:#bd9bff;background:#0b0a0f;color:#f5f3fa;position:relative}
+header b{display:flex;align-items:center;gap:7px;font-size:17px;letter-spacing:-.5px}
+header em,article i{background:linear-gradient(135deg,#efe4ff 5%,#aa78ff 48%,#5431b8 90%);box-shadow:0 4px 36px #925aff44;border-radius:50%}
+header em{width:23px;height:23px}
+article i{width:66px;height:66px;box-shadow:0 0 80px #a777ff60}
+main{background:radial-gradient(ellipse at 50% 42%,#20192f,#070709 72%)}
+main.editing{background:#050506}
+button,select{background:#292730}
+button.on,label,#out{background:var(--a);color:#1a102c}
+#project,footer button.on{background:#302342;color:#d2b5ff}
+header #u,header #r{background:transparent;font-size:23px}
+#hud{background:transparent;justify-content:center;padding:6px;gap:3px}
+#hud button{border-radius:20px;font-size:12px;padding:5px 8px;background:#1f1d26}
+#hud button.on{background:#41305b;color:white}
+#info,#saved{color:#aba5ba}
+section,dialog,footer{background:#1b1922eb;border:1px solid #ffffff12;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+section{border-radius:22px;margin:0 5px;padding:8px}
+footer{border-radius:24px;margin:5px;padding:4px;background:#15141b}
+footer button{border-radius:19px;color:#beb9cc}
+footer button:before{font-size:23px;line-height:26px;margin-bottom:2px}
+nav.tabs,nav.tabs.colorTabs{display:flex;position:static;overflow-x:auto;background:transparent;scrollbar-width:none}
+nav.tabs button{flex:1 0 auto;padding:6px 11px;border-radius:18px}
+section.drawer{position:absolute;right:0;top:53px;bottom:69px;width:min(335px,85%);max-height:none;z-index:6;box-shadow:-12px 12px 45px #0009;overscroll-behavior:contain;animation:slideIn .2s ease-out}
+.drawerHead{display:flex;justify-content:space-between;align-items:center;padding:5px 6px;position:sticky;top:-8px;background:#201d29;z-index:3;font-size:17px;font-weight:650}
+.drawerHead button{min-height:36px;padding:7px 13px}
+.drawer nav{flex-wrap:wrap;overflow:visible}
+.drawer .tiles{display:grid;grid-template-columns:1fr 1fr;max-height:32dvh;overflow:auto;position:relative}
+.tiles .tile{grid-column:1/-1;font-size:14px}
+.drawer input[type=range]{min-width:65px}
+@keyframes slideIn{from{transform:translateX(50px);opacity:0}}
+body.expanded #hud{align-self:center;background:#18161e;border-radius:28px;margin:5px}
+@media(max-width:365px){header{padding:5px;gap:1px}header em{display:none}#hud button{min-width:36px;padding:4px}}
+@media(max-height:610px){section.drawer{top:3px;bottom:55px}footer{margin:2px;padding:1px}}
+@media(prefers-reduced-motion:reduce){section.drawer{animation:none}}
 </style>
-<header><b>◒ ЛЮМЕН</b><button id=project onclick="settingsDialog.showModal()">0.8 ☰</button><button id=u onclick="back()" disabled>↶</button><button id=r onclick="forward()" disabled>↷</button><button class=on id=out disabled onclick="showExport()">Экспорт</button></header>
+<header><b><em></em>Люмен</b><button id=project onclick="settingsDialog.showModal()">0.9 ☰</button><button id=u onclick="back()" disabled>↶</button><button id=r onclick="forward()" disabled>↷</button><button class=on id=out disabled onclick="showExport()">Экспорт</button></header>
 <main><article id=start><i></i><h2>Начните с фотографии</h2><p>Обработка прямо на устройстве</p><label for=file>＋ Открыть фото</label><button id=startProjects>Мои проекты</button><small style="margin-top:12px" id="offline">Для офлайн-режима откройте сайт по HTTPS</small></article><canvas hidden></canvas><canvas id=guide hidden></canvas></main><div id=hud hidden><button id=view>Холст</button><button id=fit aria-label="Сбросить масштаб холста">100%</button><button id=selButton>◌ Выделить</button><button id=compare aria-label="Удерживать для просмотра слоя без цветокоррекции">До</button><button id=fold>⌄</button><button id=expand>⛶</button></div>
 <input hidden type=file accept="image/*" id=file>
 <small id=info>Слои · Маски · Цветокоррекция</small><small id=saved hidden></small><section hidden></section><footer hidden></footer>
@@ -129,10 +164,10 @@ summary{cursor:pointer;padding:5px;color:var(--a)}
 <small id=outputSize></small><nav>Качество<input type=range min=10 max=100 id=quality value=94><span id=percent>94%</span></nav>
 <small>Качество для JPEG и WebP. PNG без потерь. В JPEG прозрачный фон станет белым.</small>
 <nav><button class=on onclick="save('png')">PNG</button><button onclick="save('jpeg')">JPEG</button><button onclick="save('webp')">WebP</button></nav><p id=link></p></dialog>
-<dialog id=settings><b>ЛЮМЕН · 0.8</b><p id=version>Проверка обновлений доступна онлайн.</p>
+<dialog id=settings><b>ЛЮМЕН · 0.9</b><p id=version>Проверка обновлений доступна онлайн.</p>
 <nav>Импорт<select id=importSize><option value=2048>До 2048 px</option><option value=4096>До 4096 px</option></select></nav><small>Для новых фото. 4096 требует больше памяти, особенно при работе со слоями.</small><button id=check>Проверить обновления</button>
 <button class=on id=fresh>Мои проекты</button><button id=timeTravel>История</button><button id=saveWork>Сохранить .lumen</button>
-<a hidden id=workLink></a><details><summary>Что нового в 0.8</summary>Импорт до 4096 px, экспорт с выбором размера и качества. В «Монтаже» появилась обрезка, в «Цвете» — гистограмма, баланс белого, локальная кисть и шумоподавление в «Эффектах». Удерживайте «До» для просмотра слоя без настроек цвета.</details>
+<a hidden id=workLink></a><details><summary>Что нового в 0.9</summary>Нижняя панель инструментов, боковая панель слоёв и режим фокуса. Нажмите ⛶, чтобы скрыть панели, и ↙ для возврата.</details>
 <button class=on onclick="settingsDialog.close()">Готово</button></dialog>
 <dialog id=aiProgress><b>Выделение · MediaPipe</b><p>Загружаем модель и обрабатываем фото на устройстве…</p><button onclick="this.closest('dialog').close()">Отменить</button></dialog><dialog id=warpBox><b>Перспектива и изгиб</b>
 <canvas id=warpPreview></canvas>
@@ -171,7 +206,7 @@ try{img.src=src;await img.decode()
 let k=Math.min(1,limit/Math.max(img.width,img.height)),a=document.createElement('canvas')
 a.width=Math.max(1,Math.round(img.width*k));a.height=Math.max(1,Math.round(img.height*k));a.getContext('2d').drawImage(img,0,0,a.width,a.height)
 if(!layers.length){c.width=a.width;c.height=a.height;c.hidden=bar.hidden=false;$('#start').hidden=true;$('#out').disabled=false}else mark("Добавлено фото")
-idx=layers.length;layers.push({a,id:++seq,x:c.width/2,y:c.height/2,z:Math.min(c.width/a.width,c.height/a.height)*100,angle:0,opacity:100,light:0,contrast:0,sat:0,temp:0,hue:0,strokes:[]});mode=0;ui();draw()
+idx=layers.length;layers.push({a,id:++seq,x:c.width/2,y:c.height/2,z:Math.min(c.width/a.width,c.height/a.height)*100,angle:0,opacity:100,light:0,contrast:0,sat:0,temp:0,hue:0,strokes:[]});mode=0;if(layers.length===1)folded=true;ui();draw()
 }catch(e){alert('Не удалось открыть фото. Попробуйте JPEG или PNG.')}finally{file.disabled=false;URL.revokeObjectURL(src)}}
 const tmp=document.createElement('canvas'),t=tmp.getContext('2d')
 const blends={'source-over':'Обычный',multiply:'Умножение',screen:'Экран',overlay:'Перекрытие','soft-light':'Мягкий свет',darken:'Затемнение',lighten:'Осветление',difference:'Разница',color:'Цветность'}
@@ -215,7 +250,7 @@ function guides(){
  if(guide.width!==c.width||guide.height!==c.height){guide.width=c.width;guide.height=c.height}
  guide.hidden=false;pen.clearRect(0,0,c.width,c.height);if(mode===22){cropGuide();return}drawOutline()
  const scale=c.width/Math.max(1,c.getBoundingClientRect().width)
- pen.save();pen.lineWidth=scale*1.6;pen.strokeStyle='#c5fa95'
+ pen.save();pen.lineWidth=scale*1.6;pen.strokeStyle='#bd9bff'
  if((mode===13||mode===14)&&region&&regionOwner===current().a){
  const l=current()
  pen.translate(l.x,l.y);pen.rotate(l.angle*Math.PI/180);pen.scale(l.z/100,l.z/100)
@@ -1149,7 +1184,7 @@ function colorPanel(n,row,l){
  const read=()=>l.curves?.[channel]||flat
  const plot=()=>{
  const points=read().map((v,i)=>flat[i]+','+(255-v)).join(' ')
- graph.innerHTML='<svg viewBox="0 0 255 255" preserveAspectRatio="none" width="100%" height="100%"><path d="M0 255L255 0" stroke="#66717e" stroke-dasharray="4 5"/><polyline points="'+points+'" fill="none" stroke="'+({rgb:'#c5fa95',r:'#ff8888',g:'#6de6a6',b:'#88baff'})[channel]+'" stroke-width="3" vector-effect="non-scaling-stroke"/>'+read().map((v,i)=>'<circle cx="'+flat[i]+'" cy="'+(255-v)+'" r="5" fill="white"/>').join('')+'</svg>'
+ graph.innerHTML='<svg viewBox="0 0 255 255" preserveAspectRatio="none" width="100%" height="100%"><path d="M0 255L255 0" stroke="#66717e" stroke-dasharray="4 5"/><polyline points="'+points+'" fill="none" stroke="'+({rgb:'#bd9bff',r:'#ff8888',g:'#6de6a6',b:'#88baff'})[channel]+'" stroke-width="3" vector-effect="non-scaling-stroke"/>'+read().map((v,i)=>'<circle cx="'+flat[i]+'" cy="'+(255-v)+'" r="5" fill="white"/>').join('')+'</svg>'
  }
  let selected=-1,id
  function edit(e){
@@ -1247,6 +1282,7 @@ if(regionMode!==-1){region=regionOwner=null;regionMode=-1}
 if(mode===3||mode===4||mode>=9)return colorPanel(n,row,l)
 if(mode>=5)return
 if(!mode){
+const head=document.createElement("div");head.className="drawerHead";head.textContent="Слои · "+layers.length;btn(head,"Готово",()=>folded=true,true);panel.prepend(head);n.className="tiles"
 groupPanel(row,l)
 btn(n,'＋ Фото',()=>file.click());btn(n,'＋ Слой',()=>{addRaster(surface(c.width,c.height));mode=6;erase=false})
 
@@ -1261,7 +1297,7 @@ layers.forEach((a,i)=>{
  thumbs.set(a.a,mini.toDataURL())
  }
  const pic=new Image();pic.src=thumbs.get(a.a);pic.alt='Слой '+a.id;b.prepend(pic)
- if(i===idx)n.scrollLeft=Math.max(0,b.offsetLeft-n.clientWidth+110)
+ if(i===idx)n.scrollTop=Math.max(0,b.offsetTop-n.clientHeight+60)
 })
 n=row();btn(n,l.hidden?'Показать':'Скрыть',()=>{mark('Видимость слоя');l.hidden=!l.hidden})
 for(let d of [1,-1])btn(n,d>0?'Выше':'Ниже',()=>{mark('Порядок слоёв');layers.splice(idx,1);idx+=d;layers.splice(idx,0,l)},false,!layers[idx+d])
@@ -1289,7 +1325,7 @@ move(e)}
 const touches=new Map(),thumbs=new WeakMap()
 const stage=$('main')
 const groups=[
- ['Слои','▱',[0]],['Монтаж','✥',[1,5,7,18,19,21,22]],['Рисование','✎',[6,2,20]],['Цвет','◉',[3,4,9,10,11,12,23,24,25]],['Ретушь','✧',[8,13,14,15,16,17]]
+ ['Слои','▱',[0]],['Монтаж','✥',[1,5,7,18,19,21,22]],['Кисти','✎',[6,2,20]],['Цвет','◉',[3,4,9,10,11,12,23,24,25]],['Ретушь','✧',[8,13,14,15,16,17]]
 ]
 const viewport={zoom:1,x:0,y:0},hud=$('#hud'),viewButton=$('#view'),fitButton=$('#fit'),foldButton=$('#fold'),expandButton=$('#expand')
 let caption='',folded=false,expanded=false,viewOnly=false
@@ -1307,13 +1343,14 @@ function resetView(){
 }
 function layout(){
  hud.hidden=false
+ panel.classList.toggle("drawer",mode===0)
  document.body.classList.toggle('expanded',expanded)
  panel.hidden=folded||viewOnly||expanded
  foldButton.hidden=expanded||viewOnly
  foldButton.textContent=folded?'⌃':'⌄'
  foldButton.setAttribute('aria-label',folded?'Развернуть настройки':'Свернуть настройки')
  expandButton.textContent=expanded?'↙':'⛶'
- expandButton.setAttribute('aria-label',expanded?'Вернуть панели':'На весь экран')
+ expandButton.setAttribute('aria-label',expanded?'Вернуть панели':'Фокус — на весь экран')
  viewButton.classList.toggle('on',viewOnly)
  viewButton.textContent=viewOnly?'Холст ✓':'Холст'
  viewButton.setAttribute('aria-pressed',String(viewOnly))
@@ -1949,7 +1986,7 @@ function offer(){
  if(!reg.waiting)return
  versionLabel.textContent='Новая версия готова. Сохраните результат перед перезапуском.'
  check.textContent='Обновить и перезапустить'
- $('#project').textContent='0.8 ↑'
+ $('#project').textContent='0.9 ↑'
 }
 function watch(){
  const worker=reg.installing
@@ -1968,7 +2005,7 @@ check.onclick=async()=>{
  }
  try{
  versionLabel.textContent='Проверяем…';await reg.update()
- versionLabel.textContent=reg.installing?'Загружаем обновление…':'Установлена актуальная версия 0.8'
+ versionLabel.textContent=reg.installing?'Загружаем обновление…':'Установлена актуальная версия 0.9'
  offer()
  }catch{versionLabel.textContent='Проверка не удалась. Проверьте интернет.'}
 }
