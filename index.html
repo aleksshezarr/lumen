@@ -175,8 +175,17 @@ header #project{display:flex;align-items:center;gap:6px;margin-right:auto;border
 body{overflow-x:clip}section.drawer{max-width:calc(100% - 10px)}@keyframes slideIn{from{transform:translateX(5px);opacity:0}}
 #settings .projectMenu{display:grid;gap:5px;margin:14px 0 8px}#settings .projectMenu button{margin:0;white-space:normal}
 #settings #version{margin:10px 0;font-size:13px}
+
+#objects{padding:14px;max-height:81dvh;width:min(440px,96vw);overflow:auto}
+#objects .managerTop{position:sticky;top:-14px;z-index:2;background:#19171f}
+#objects .actions{display:flex;flex-wrap:wrap;gap:4px}
+#objects button{padding:8px;font-size:13px}
+#objectList{font-size:13px;color:#c5bdd2}
+.assetCard{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:8px;padding:12px 0;border-top:1px solid #ffffff20;overflow-wrap:anywhere}
+.assetCard img{width:60px;height:60px;border-radius:10px;object-fit:contain;background:repeating-conic-gradient(#292930 0 25%,#17171c 0 50%) 0/14px 14px}
+.assetCard .actions{grid-column:1/-1}.assetCard small{text-align:left;padding:3px 0}
 </style>
-<header><button id=project aria-label="Люмен · Настройки и обновления" onclick="settingsDialog.showModal()"><em></em><strong>Люмен</strong><span id=release>1.0.1 ☰</span></button><button id=quickLogo aria-label="Избранное" hidden>★</button><button id=u aria-label="Отменить" onclick="back()" disabled>↶</button><button id=r aria-label="Повторить" onclick="forward()" disabled>↷</button><button class=on id=out disabled onclick="showExport()">Экспорт</button></header>
+<header><button id=project aria-label="Люмен · Настройки и обновления" onclick="settingsDialog.showModal()"><em></em><strong>Люмен</strong><span id=release>1.1 ☰</span></button><button id=quickLogo aria-label="Избранное" hidden>★</button><button id=u aria-label="Отменить" onclick="back()" disabled>↶</button><button id=r aria-label="Повторить" onclick="forward()" disabled>↷</button><button class=on id=out disabled onclick="showExport()">Экспорт</button></header>
 <main><article id=start><i></i><h2>Начните с фотографии</h2><p>Обработка прямо на устройстве</p><label for=file>＋ Открыть фото</label><button id=startProjects>Мои проекты</button><small style="margin-top:12px" id="offline">Для офлайн-режима откройте сайт по HTTPS</small></article><canvas hidden></canvas><canvas id=guide hidden></canvas></main><div id=hud hidden><button id=view>Холст</button><button id=fit aria-label="Сбросить масштаб холста">100%</button><button id=selButton>◌ Выделить</button><button id=compare aria-label="Удерживать для сравнения с началом сеанса">До</button><button id=fold>⌄</button><button id=expand>⛶</button></div>
 <input hidden type=file accept="image/*" id=file>
 <small id=info>Слои · Маски · Цветокоррекция</small><small id=saved hidden></small><section hidden></section><footer hidden></footer>
@@ -190,15 +199,16 @@ body{overflow-x:clip}section.drawer{max-width:calc(100% - 10px)}@keyframes slide
 <input type=search id=toolSearch placeholder="Найти инструмент" aria-label="Найти инструмент"><div id=dockLine hidden></div><small id=quickHelp role=status></small><div id=quickGrid></div>
 <div class=quickBottom><button id=quickEdit>Настроить</button><button id=quickReset hidden>По умолчанию</button></div>
 </dialog>
-<dialog id=settings><b>ЛЮМЕН · 1.0.1</b><div class=projectMenu>
+<dialog id=settings><b>ЛЮМЕН · 1.1</b><div class=projectMenu>
 <button id=openPhoto class=on>Открыть новое фото</button>
 <input hidden id=menuPhoto type=file accept="image/*">
 <button id=openBlank>Создать пустой холст</button>
+<button id=openShelf>Библиотека объектов</button>
 <button id=closeWork disabled>Закрыть текущий проект</button>
 </div><p id=version>Проверка обновлений доступна онлайн.</p>
 <nav>Импорт<select id=importSize><option value=2048>До 2048 px</option><option value=4096>До 4096 px</option></select></nav><small>Для новых фото. 4096 требует больше памяти, особенно при работе со слоями.</small><button id=check>Проверить обновления</button>
 <button class=on id=fresh>Мои проекты</button><button id=timeTravel>История</button><button id=saveWork>Сохранить .lumen</button>
-<a hidden id=workLink></a><details><summary>Что нового в 1.0.1</summary>Открывайте фото отдельным проектом, создавайте холст или закрывайте работу прямо из меню. Закрытые работы остаются в «Моих проектах».</details>
+<a hidden id=workLink></a><details><summary>Что нового в 1.1</summary>Сохраняйте выделения и слои в «Объектах». Нажмите «Выбрать слои» для объединения. Маску области можно зафиксировать на холсте.</details>
 <button class=on onclick="settingsDialog.close()">Готово</button></dialog>
 <dialog id=aiProgress><b>Выделение · MediaPipe</b><p>Загружаем модель и обрабатываем фото на устройстве…</p><button onclick="this.closest('dialog').close()">Отменить</button></dialog><dialog id=warpBox><b>Перспектива и изгиб</b>
 <canvas id=warpPreview></canvas>
@@ -215,7 +225,9 @@ body{overflow-x:clip}section.drawer{max-width:calc(100% - 10px)}@keyframes slide
 <button id=createCanvas class=on>Создать</button></details>
 <small>Проекты хранятся в этом браузере. Скачайте .lumen для резервной копии.</small><div id=cards></div></dialog>
 <dialog id=historyBox class=manager><div class=managerTop><b>История</b><button onclick="this.closest('dialog').close()">Закрыть</button></div><small>Выберите шаг текущего сеанса. Новая правка заменяет последующие шаги.</small><div id=timeline></div></dialog>
-<dialog id=selBox class=manager><div class=managerTop><b>Выделение</b><button onclick="selBox.close()">Готово</button></div><div id=areaBody></div></dialog><script>
+<dialog id=objects class=manager><div class=managerTop><b>Объекты</b><button onclick="this.closest('dialog').close()">Закрыть</button></div>
+<small id=assetHint></small><div class=actions><button id=keepLayer>Сохранить слой</button><button id=keepPart class=on>Сохранить выделение</button></div>
+<nav id=assetFilter></nav><div id=objectList></div></dialog><dialog id=selBox class=manager><div class=managerTop><b>Выделение</b><button onclick="selBox.close()">Готово</button></div><div id=areaBody></div></dialog><script>
 const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),panel=$('section'),bar=$('footer'),file=$('#file'),box=$('dialog'),modes=['Слои','Монтаж','Маска','Свет','Цвет','Выделить','Кисть','Текст','Ретушь','Кривые','HSL','Эффекты','Пресеты','Фон','Удаление','Кожа','Пластика','Размытие','Выравнивание','Стиль','Градиент','Форма','Обрезка','Баланс','Локально','Гистограмма']
 let layers=[],idx=0,mode=0,past=[],future=[],brush=22,restore=false,drag,seq=0,url
 const current=()=>layers[idx],state=()=>[idx,layers.map(l=>({...l})),historyTitle,selectionMemory(),c.width,c.height],buttons=()=>{$('#u').disabled=!past.length;$('#r').disabled=!future.length}
@@ -226,7 +238,7 @@ for(let i=past.length-1;i>=0;i--){
  for(const bits of [past[i][3]?.area,...(past[i][3]?.slots||[]).map(x=>x.bits),...past[i][1].map(l=>l.areaMask?.bits)])if(bits&&!unique.has(bits)){total+=bits.byteLength;unique.add(bits)}
  if(total>48000000&&i<past.length-1){past.splice(0,i+1);break}
 };future=[];buttons()}
-function load(s){selection=[];source=null;selecting=true;[idx,layers,historyTitle]=s;restoreMemory(s[3]);if(c.width!==s[4]||c.height!==s[5]){c.width=s[4];c.height=s[5];resetCrop();resetView()}ui();draw();buttons()}
+function load(s){picking=null;selection=[];source=null;selecting=true;[idx,layers,historyTitle]=s;restoreMemory(s[3]);if(c.width!==s[4]||c.height!==s[5]){c.width=s[4];c.height=s[5];resetCrop();resetView()}ui();draw();buttons()}
 function back(){future.push(state());load(past.pop())}
 function forward(){past.push(state());load(future.pop())}
 file.onchange=async()=>{
@@ -390,6 +402,178 @@ function addCorrection(){
  l.adjustment=true;l.title='Коррекция №'+l.id
  layers.splice(pos,0,l);idx=pos;mode=3;folderFilter=''
 }
+let picking=null,collection='',shelfEpoch=0
+const shelf=$('#objects'),shelfList=$('#objectList')
+function maskBits(l){
+ const m=l.areaMask,anchor=m.anchor
+ if(!anchor)return m.bits
+ const dx=(l.x-anchor.x)*100/anchor.z,dy=(l.y-anchor.y)*100/anchor.z,r=anchor.angle*Math.PI/180
+ const w=l.a.width,h=l.a.height
+ return mapAlpha(m.bits,w,h,w,h,{x:w/2+dx*Math.cos(r)+dy*Math.sin(r),y:h/2+dy*Math.cos(r)-dx*Math.sin(r),angle:l.angle-anchor.angle,z:l.z*100/anchor.z},false)
+}
+function switchMask(l){
+ const {x,y,z,angle,areaMask:m}=l
+ mark('Связь маски')
+ l.areaMask=m.anchor?{...m,bits:maskBits(l),anchor:null}:{...m,anchor:{x,y,z,angle}}
+}
+function objectControls(row,l){
+ const line=row()
+ btn(line,'Объекты',()=>runTask(showShelf))
+ btn(line,'Выбрать слои',()=>{picking=new Set([l.id]);folderFilter=''})
+ if(l.assetId&&!restricted(l))btn(row(),'Вернуть исходник объекта',()=>runTask(async()=>{
+ const item=await readKey('objectInfo:'+l.assetId)
+ if(!item)throw Error('Исходник не найден в библиотеке этого браузера.')
+ if(current()!==l)return
+ await insertObject(item,true)
+}))
+ if(l.areaMask&&!restricted(l))btn(row(),l.areaMask.anchor?'Связать маску со слоем':'Зафиксировать маску на холсте',()=>switchMask(l),!!l.areaMask.anchor)
+}
+function togglePick(i){
+ const id=layers[i].id
+ if(picking.has(id))picking.delete(id);else picking.add(id)
+}
+function pickControls(row){
+ const line=row()
+ btn(line,'Все',()=>picking=new Set(layers.map(l=>l.id)))
+ btn(line,'Сбросить',()=>picking.clear())
+ btn(line,'Отмена',()=>picking=null)
+ const a=row()
+ btn(a,'Объединить ('+picking.size+')',()=>mergePicked(false),true,picking.size<2)
+ btn(a,'Копия',()=>mergePicked(true),false,picking.size<2)
+ const note=row();note.textContent='«Копия» создаёт объединённый слой сверху и сохраняет исходники.'
+}
+function renderSubset(list,crop=false){
+ const a=surface(c.width,c.height),b=a.getContext('2d')
+ composite(list,b)
+ if(crop){
+ const im=b.getImageData(0,0,a.width,a.height)
+ for(let i=0;i<area.length;i++)im.data[4*i+3]*=area[i]/255
+ b.putImageData(im,0,0)
+ }
+ return a
+}
+function trimObject(a){
+ const w=a.width,h=a.height,b=a.getContext('2d')
+ let x=w,y=h,r=-1,bottom=-1
+ for(let top=0;top<h;top+=128){
+ const d=b.getImageData(0,top,w,Math.min(128,h-top)).data
+ for(let j=3;j<d.length;j+=4)if(d[j]){
+ const i=j>>2,u=i%w,v=top+Math.floor(i/w)
+ if(u<x)x=u;if(u>r)r=u;if(v<y)y=v;if(v>bottom)bottom=v
+ }
+ }
+ if(r<0){a.width=0;throw Error('Нет видимых пикселей. Проверьте выделение и видимость слоя.')}
+ if(!x&&!y&&r===w-1&&bottom===h-1)return a
+ const out=surface(r-x+1,bottom-y+1);out.getContext('2d').drawImage(a,-x,-y);a.width=0;return out
+}
+function mergePicked(copy){
+ const chosen=layers.filter(l=>picking.has(l.id))
+ if(chosen.length<2)return
+ const start=layers.indexOf(chosen[0]),last=layers.indexOf(chosen.at(-1))
+ if(chosen.some(l=>l.hidden))return alert('Покажите скрытые слои или снимите с них отметки.')
+ if(!copy&&chosen.some(l=>l.protectedLayer))return alert('Сначала разблокируйте выбранные слои.')
+ if(!copy&&last-start+1!==chosen.length)return alert('Выберите соседние слои или нажмите «Копия».')
+ if(chosen.some(l=>l.clipBelow&&!chosen.includes(layers[layers.indexOf(l)-1])))return alert('Выберите основу обтравочной маски вместе с верхним слоем.')
+ if(chosen[0].adjustment)return alert('Выберите также изображение под коррекцией.')
+ if(!copy&&start&&chosen.some(l=>l.adjustment||l.blend&&l.blend!=='source-over'))return alert('Для сохранения наложения включите в выделение все слои снизу или сделайте копию.')
+ const a=renderSubset(chosen)
+ mark('Объединение слоёв')
+ const result={...blankLayer(a),id:++seq,title:'Монтаж · '+chosen.length}
+ if(copy){idx=layers.length;layers.push(result)}
+ else{layers.splice(start,chosen.length,result);idx=start}
+ picking=null;folderFilter=''
+}
+function asPNG(a){return new Promise((resolve,reject)=>a.toBlob(blob=>blob?resolve(blob):reject(Error('Не удалось создать PNG')),'image/png'))}
+async function storeObject(name,folder,cut){
+ const l=current()
+ if(!db||!l||l.hidden||l.adjustment||cut&&!area)throw Error('Выберите видимый слой с изображением.')
+ const a=trimObject(renderSubset([l],cut))
+ const ratio=Math.min(1,144/Math.max(a.width,a.height)),mini=surface(a.width*ratio,a.height*ratio)
+ mini.getContext('2d').drawImage(a,0,0,mini.width,mini.height)
+ const id=uid(),meta={id,name:cleanName(name),folder:folder.trim().slice(0,32),width:a.width,height:a.height,thumb:mini.toDataURL(),updated:Date.now()}
+ const blob=await asPNG(a);a.width=mini.width=0
+ await writeEntries([['object:'+id,blob],['objectInfo:'+id,meta]])
+ collection=meta.folder
+ return meta
+}
+async function insertObject(item,replace=false){
+ const original=current(),project=projectId
+ const blob=await readKey('object:'+item.id)
+ if(!blob)throw Error('Объект недоступен')
+ const im=new Image(),src=URL.createObjectURL(blob)
+ try{
+ im.src=src;await im.decode()
+ if(original!==current()||project!==projectId)return
+ const a=surface(im.width,im.height)
+ a.getContext('2d').drawImage(im,0,0);blobs.set(a,Promise.resolve(blob))
+ if(replace){
+ const l=current()
+ if(restricted(l))throw Error('Выберите незаблокированный слой.')
+ if((l.areaMask||l.strokes.length||l.maskFade||l.maskInverse)&&(a.width!==l.a.width||a.height!==l.a.height))throw Error('Для замены слоя с маской нужен объект того же размера.')
+ mark('Замена объекта');l.z*=l.a.width/a.width;l.a=a
+ }else addRaster(a,c.width/2,c.height/2,100*Math.min(1,c.width/a.width,c.height/a.height))
+ current().title=item.name;current().assetId=item.id
+ shelf.close();hideLibrary();mode=1;folded=expanded=viewOnly=false;folderFilter='';picking=null;ui();draw()
+ }finally{URL.revokeObjectURL(src)}
+}
+async function saveToShelf(cut){
+ const name=prompt('Название объекта',layerLabel(current()))
+ if(!name?.trim())return
+ const folder=prompt('Коллекция. Можно оставить пустой.',collection)
+ if(folder===null)return
+ await storeObject(name,folder,cut);await showShelf()
+}
+function objectCard(item){
+ const card=document.createElement('div');card.className='assetCard'
+ const pic=new Image();pic.src=item.thumb;pic.alt=''
+ const title=document.createElement('strong');title.textContent=item.name
+ const size=document.createElement('small');size.textContent=[item.folder,item.width+' × '+item.height].filter(Boolean).join(' · ')
+ const info=document.createElement('div');info.append(title,size)
+ const line=document.createElement('div');line.className='actions';card.append(pic,info,line)
+ if(current())control(line,'Вставить',()=>insertObject(item),true)
+ if(current()?.assetId&&!restricted(current()))control(line,'Заменить',()=>insertObject(item,true))
+ control(line,'PNG',async()=>{
+ const blob=await readKey('object:'+item.id)
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=item.name+'.png';line.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+ })
+ control(line,'Изменить',async()=>{
+ const name=prompt('Имя объекта',item.name);if(!name?.trim())return
+ const folder=prompt('Коллекция',item.folder);if(folder===null)return
+ collection=folder.trim().slice(0,32)
+ await writeEntries([['objectInfo:'+item.id,{...item,name:cleanName(name),folder:collection}]])
+ await showShelf()
+ })
+ control(line,'Удалить',async()=>{
+ if(!confirm('Удалить «'+item.name+'» из библиотеки? Вставленные копии останутся в проектах.'))return
+ await writeEntries([['objectInfo:'+item.id,null],['object:'+item.id,null]]);await showShelf()
+ })
+ shelfList.append(card)
+}
+async function showShelf(){
+ if(!db)throw Error('Браузер не предоставил доступ к хранилищу.')
+ 
+ const epoch=++shelfEpoch
+ if(!shelf.open)shelf.showModal()
+ shelfList.textContent='Загрузка…'
+ const items=await request(db.transaction('draft').objectStore('draft').getAll(IDBKeyRange.bound('objectInfo:','objectInfo:~')))
+ if(epoch!==shelfEpoch)return
+ const l=current()
+ $('#keepLayer').disabled=!l||l.hidden||l.adjustment
+ $('#keepPart').disabled=!l||!area||l.hidden||l.adjustment
+ $('#assetHint').textContent=!l?'Для вставки откройте фото или создайте холст.':layerLabel(l)+' · Сохраняется видимая часть слоя на холсте. Объекты доступны в этом браузере. Для переноса скачайте PNG.'
+ const folders=[...new Set(items.map(a=>a.folder).filter(Boolean))]
+ if(!folders.includes(collection))collection=''
+ const filter=$('#assetFilter');filter.innerHTML=''
+ choose(filter,['Все коллекции',...folders],String(folders.indexOf(collection)+1),v=>{collection=folders[+v-1]||'';runTask(showShelf)})
+ shelfList.innerHTML=''
+ if(!items.length)shelfList.textContent='Пока пусто. Сохраните слой или выделенный объект.'
+ for(const item of items.sort((a,b)=>b.updated-a.updated))if(!collection||item.folder===collection)objectCard(item)
+}
+$('#keepLayer').onclick=()=>runTask(()=>saveToShelf(false))
+$('#keepPart').onclick=()=>runTask(()=>saveToShelf(true))
+$('#openShelf').onclick=()=>runTask(showShelf)
+
+
 function layerActions(row,l){
  const names=row()
  btn(names,'Имя',()=>{const name=prompt('Имя слоя',layerLabel(l));if(name?.trim()){mark('Имя слоя');l.title=cleanName(name)}})
@@ -415,7 +599,7 @@ function tintInside(l,w,h){
  }
  t.putImageData(im,0,0)
 }
-function paintObject(l,w,h,plain){
+function paintObject(l,w,h,plain,g){
  const lower=layers[layers.indexOf(l)-1]
  if(l.clipBelow&&(!lower||lower.hidden||lower.adjustment))return
  const buffer=l.clipBelow?surface(c.width,c.height):null,b=buffer?buffer.getContext('2d'):g
@@ -429,7 +613,7 @@ function paintObject(l,w,h,plain){
  g.save();g.globalAlpha=l.opacity/100;g.globalCompositeOperation=l.blend||'source-over';g.drawImage(buffer,0,0);g.restore();buffer.width=0
  }
 }
-function gradeComposite(l){
+function gradeComposite(l,g){
  if(!Object.keys(neutral).some(k=>k==='curves'||k==='hsl'?Object.keys(l[k]||{}).length:l[k]))return
  const w=c.width,full=c.height
  const rows=l.vignette||l.grain||l.denoise||l.sharp?full:Math.max(1,Math.floor(524288/w))
@@ -573,7 +757,7 @@ function matchUI(n,row,l){
 const dockKey='lumen.dock.v1'
 let dockOrder=[0,1,2,3,4]
 try{const order=JSON.parse(localStorage.getItem(dockKey));if(Array.isArray(order)&&order.slice().sort().join()==='0,1,2,3,4'&&order.every(Number.isInteger))dockOrder=order}catch{}
-const aliases={0:'слой блокировка обтравка имя коррекция',1:'двигать привязка линейка зазор направляющие',3:'авто автокоррекция согласовать цвет',5:'лассо магнитное выделение маска',6:'дым туман искры свет',8:'штамп',11:'оптика блик объектив аберрация движение радиальное размытие',13:'ии человек объект',19:'свечение тень обводка'}
+const aliases={0:'объекты библиотека объединить слой блокировка обтравка имя коррекция',1:'двигать привязка линейка зазор направляющие',3:'авто автокоррекция согласовать цвет',5:'лассо магнитное выделение маска',6:'дым туман искры свет',8:'штамп',11:'оптика блик объектив аберрация движение радиальное размытие',13:'ии человек объект',19:'свечение тень обводка'}
 function findTools(q){
  const text=String(q||'').trim().toLowerCase().replaceAll('ё','е')
  return groups.flatMap(group=>group[2]).filter(i=>(modes[i]+' '+(aliases[i]||'')).toLowerCase().replaceAll('ё','е').includes(text))
@@ -947,12 +1131,13 @@ function maskAmount(v,kind,strength){return Math.round((kind==='keep'?255-v:v)*s
 function applyAreaMask(ctx,l,w,h,left,top){
  const m=l.areaMask
  if(!m||!m.strength)return
+ const values=maskBits(l)
  const img=ctx.getImageData(0,0,w,h),d=img.data
- for(let y=0,i=3;y<h;y++)for(let x=0;x<w;x++,i+=4)d[i]*=1-maskAmount(m.bits[(top+y)*l.a.width+x+left],m.kind,m.strength)/255
+ for(let y=0,i=3;y<h;y++)for(let x=0;x<w;x++,i+=4)d[i]*=1-maskAmount(values[(top+y)*l.a.width+x+left],m.kind,m.strength)/255
  ctx.putImageData(img,0,0)
 }
 function mirrorArea(l,hor){
- if(!l.areaMask)return
+ if(!l.areaMask||l.areaMask.anchor)return
  const w=l.a.width,h=l.a.height,old=l.areaMask.bits,bits=new Uint8Array(old.length)
  for(let i=0;i<bits.length;i++)bits[i]=old[hor?i+w-1-2*(i%w):(h-1-Math.floor(i/w))*w+i%w]
  l.areaMask={...l.areaMask,bits}
@@ -1148,6 +1333,7 @@ async function unpackMasks(data,f,off,invalid){
  }
  for(const l of data.layers)if(l.areaMask){
  const m=l.areaMask
+ if(m.anchor&&(!['x','y','z','angle'].every(k=>Number.isFinite(m.anchor[k]))||m.anchor.z<=0))invalid()
  if(!['hide','keep'].includes(m.kind)||!Number.isInteger(m.strength)||m.strength<0||m.strength>100)invalid()
  const h=new DataView(await l.blob.slice(0,24).arrayBuffer())
  m.bits=bits(m.bits,h.getUint32(16)*h.getUint32(20))
@@ -1814,18 +2000,9 @@ d[j]=base+F*((R-m)*C+(B-G)*S)+l.temp*.5
 d[j+1]=base+F*((G-m)*C+(R-B)*S)
 d[j+2]=base+F*((B-m)*C+(G-R)*S)-l.temp*.5}
 finishPixels(d,w,h,l)}
-function draw(){
-if(nextDraw){cancelAnimationFrame(nextDraw);nextDraw=0}
-if(lastGrade&&!layers.some(l=>l.a===lastGrade.source))lastGrade=null
-if(!before)scheduleSave()
-if(before&&baseline){
- g.clearRect(0,0,c.width,c.height)
- const k=Math.min(c.width/baseline.width,c.height/baseline.height)
- g.drawImage(baseline,(c.width-baseline.width*k)/2,(c.height-baseline.height*k)/2,baseline.width*k,baseline.height*k);return
-}
-g.clearRect(0,0,c.width,c.height)
-for(let l of layers){
-if(l.adjustment){if(!l.hidden&&l.opacity)gradeComposite(l);continue}
+function composite(list,g){
+for(let l of list){
+if(l.adjustment){if(!l.hidden&&l.opacity)gradeComposite(l,g);continue}
 if(l.hidden)continue
 let w=l.a.width,h=l.a.height
 const basic=l.light||l.contrast||l.sat||l.temp||l.hue
@@ -1841,15 +2018,27 @@ if(cacheable&&lastGrade?.source===l.a&&lastGrade.key===gradeKey){
  if(cacheable)lastGrade=null
 let im=t.getImageData(0,0,w,h),d=im.data;applyGrade(d,w,h,l);t.putImageData(im,0,0);if(cacheable)lastGrade={source:l.a,key:gradeKey,image:im}}}
 if(!plain)applyMask(t,l,w,h)
-paintObject(l,w,h,plain)}
+paintObject(l,w,h,plain,g)}
 if(tmp.width*tmp.height>4300000)tmp.width=0
+}
+function draw(){
+if(nextDraw){cancelAnimationFrame(nextDraw);nextDraw=0}
+if(lastGrade&&!layers.some(l=>l.a===lastGrade.source))lastGrade=null
+if(!before)scheduleSave()
+if(before&&baseline){
+ g.clearRect(0,0,c.width,c.height)
+ const k=Math.min(c.width/baseline.width,c.height/baseline.height)
+ g.drawImage(baseline,(c.width-baseline.width*k)/2,(c.height-baseline.height*k)/2,baseline.width*k,baseline.height*k);return
+}
+g.clearRect(0,0,c.width,c.height)
+composite(layers,g)
 if(!baseline&&layers.length)grabBaseline()
 if(!before)guides()
 if(mode===1&&distances(current()))$('#info').textContent=distances(current())
 histogram()
 }
 function btn(parent,name,fn,on=false,off=false){let b=document.createElement('button');b.textContent=name;b.className=on?'on':'';b.disabled=off;b.onclick=()=>{fn();ui();draw()};parent.append(b);return b}
-function ui(){if(mode!==5&&shape==='poly')selection=[];syncBadge();if($('#workLink'))$('#workLink').hidden=true;try{renderTools()}finally{layout()}}
+function ui(){if(mode!==0||folded||viewOnly)picking=null;if(mode!==5&&shape==='poly')selection=[];syncBadge();if($('#workLink'))$('#workLink').hidden=true;try{renderTools()}finally{layout()}}
 function renderTools(){
 if(mode!==23)pipette=false
 stage.classList.add('editing');panel.hidden=false;let l=current();panel.innerHTML=bar.innerHTML=''
@@ -1877,12 +2066,12 @@ if(mode===3||mode===4||mode>=9)return colorPanel(n,row,l)
 if(mode>=5)return
 if(!mode){
 const head=document.createElement("div");head.className="drawerHead";head.textContent="Слои · "+layers.length;btn(head,"Готово",()=>folded=true,true);panel.prepend(head);n.className="tiles"
-groupPanel(row,l)
-btn(n,'＋ Фото',()=>file.click());btn(n,'＋ Слой',()=>{addRaster(surface(c.width,c.height));mode=6;erase=false})
+if(!picking){groupPanel(row,l)
+btn(n,'＋ Фото',()=>file.click());btn(n,'＋ Слой',()=>{addRaster(surface(c.width,c.height));mode=6;erase=false})}
 
 layers.forEach((a,i)=>{
  if(folderFilter&&a.folder!==folderFilter)return
- const b=btn(n,(a.areaMask?'◐ ':'')+(a.folder?'▱ ':'')+(a.protectedLayer?'🔒 ':'')+(a.clipBelow?'↳ ':'')+(a.title||'№'+a.id)+(a.hidden?' ◌':''),()=>idx=i,i===idx)
+ const b=btn(n,(picking?(picking.has(a.id)?'✓ ':'○ '):'')+(a.areaMask?'◐ ':'')+(a.folder?'▱ ':'')+(a.protectedLayer?'🔒 ':'')+(a.clipBelow?'↳ ':'')+(a.title||'№'+a.id)+(a.hidden?' ◌':''),()=>picking?togglePick(i):idx=i,picking?picking.has(a.id):i===idx)
  b.classList.add('tile')
  if(!thumbs.has(a.a)){
  const mini=document.createElement('canvas');mini.width=mini.height=90
@@ -1893,6 +2082,8 @@ layers.forEach((a,i)=>{
  const pic=new Image();pic.src=thumbs.get(a.a);pic.alt='Слой '+a.id;b.prepend(pic)
  if(i===idx)n.scrollTop=Math.max(0,b.offsetTop-n.clientHeight+60)
 })
+if(picking){pickControls(row);return}
+objectControls(row,l)
 layerActions(row,l)
 if(l.protectedLayer)return
 n=row();btn(n,l.hidden?'Показать':'Скрыть',()=>{mark('Видимость слоя');l.hidden=!l.hidden})
@@ -2310,7 +2501,10 @@ function applyCrop(){
  mark('Кадрирование')
  area=cropBits(area,r,c.width);slots=slots.map(s=>({...s,bits:cropBits(s.bits,r,c.width)}))
  if(area&&!area.some(v=>v)){area=null;locked=false}
- for(const l of layers){l.x-=r.x;l.y-=r.y}
+ for(const l of layers){l.x-=r.x;l.y-=r.y
+ const m=l.areaMask,a=m?.anchor
+ if(a)l.areaMask={...m,anchor:{...a,x:a.x-r.x,y:a.y-r.y}}
+ }
  c.width=r.w;c.height=r.h;resetCrop();resetView();resetTemp();mode=1
 }
 function dragCrop(e){
@@ -2426,7 +2620,7 @@ async function restoreLayers(data){
  }
  return restored
 }
-function displayProject(data,restored){
+function displayProject(data,restored){picking=null;
  if(baseline)baseline.width=0;baseline=null;measureId=0
  clearTimeout(timer);rev=written=0
  resetCrop();pipette=false;projectId=data.id;projectName=data.name;restoreMemory(data.selectionState)
@@ -2561,7 +2755,7 @@ $('#openBlank').onclick=()=>runTask(async()=>{
  await showProjects()
  libraryDialog.scrollTop=0
 })
-async function closeWork(){
+async function closeWork(){picking=null;
  if(!layers.length)return
  if(stroke||drag||pendingAI||touches.size)throw Error('Сначала завершите текущее действие.')
  stopBefore()
@@ -2697,7 +2891,7 @@ function offer(){
  if(!reg.waiting)return
  versionLabel.textContent='Новая версия готова. Сохраните результат перед перезапуском.'
  check.textContent='Обновить и перезапустить'
- $('#release').textContent='1.0.1 ↑'
+ $('#release').textContent='1.1 ↑'
 }
 function watch(){
  const worker=reg.installing
@@ -2716,7 +2910,7 @@ check.onclick=async()=>{
  }
  try{
  versionLabel.textContent='Проверяем…';await reg.update()
- versionLabel.textContent=reg.installing?'Загружаем обновление…':'Установлена актуальная версия 1.0.1'
+ versionLabel.textContent=reg.installing?'Загружаем обновление…':'Установлена актуальная версия 1.1'
  offer()
  }catch{versionLabel.textContent='Проверка не удалась. Проверьте интернет.'}
 }
