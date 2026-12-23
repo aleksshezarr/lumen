@@ -1,4 +1,4 @@
-const key='lumen-studio-0.6.0'
+const key='lumen-studio-0.9.1-b'
 const assets=['./index.html','./manifest.json','./icon180.png','./icon192.png','./icon512.png']
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(assets.map(x=>new Request(x,{cache:'reload'}))))))
 self.addEventListener('message',e=>{if(e.data==='activate')e.waitUntil(self.skipWaiting())})
