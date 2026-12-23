@@ -1,8 +1,8 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><link rel=manifest href=manifest.json><link rel="apple-touch-icon" href="icon180.png"><meta name="theme-color" content="#0b0a0f"><title>Люмен</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><link rel=manifest href=manifest.json><link rel="apple-touch-icon" href="icon180.png"><meta name="theme-color" content="#101114"><title>Люмен</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:850px;background:#0b0a0f;color:#eee;font:15px system-ui;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);--a:#bd9bff}header,nav,footer,section{display:flex;align-items:center;gap:5px;padding:9px}b{margin-right:auto;letter-spacing:2px}button,label{font:inherit;color:inherit;background:#26282e;border:none;padding:12px;border-radius:14px;cursor:pointer;white-space:nowrap}button:disabled{opacity:.35}.on,label{color:#151912;background:var(--a)}main{flex:1;min-height:100px;display:grid;place-items:center;background:#08090b;overflow:hidden;position:relative}canvas{position:absolute;max-width:100%;max-height:100%;touch-action:none;background:repeating-conic-gradient(#292a30 0 25%,#1b1c21 0 50%) 0/22px 22px}article{text-align:center;padding:18px}i{display:inline-block;width:80px;height:80px;border-radius:50%;background:linear-gradient(140deg,#bd9bff,#77c0ae 50%,#7964df);box-shadow:0 0 80px #9cc68735}p,small{color:#abb0bb}p{margin-bottom:34px}footer,section{overflow:auto}footer>*{flex:1;font-size:14px}section{display:block;max-height:35dvh}nav{overflow:auto;padding:4px}input{accent-color:var(--a);min-width:80px;flex:1}small{display:block;text-align:center;padding:7px}dialog{background:#202228;color:white;border:0;border-radius:20px}a{color:var(--a)}[hidden]{display:none}
+*{box-sizing:border-box}body{margin:auto;max-width:850px;background:#101114;color:#eee;font:15px system-ui;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);--a:#d0fc88}header,nav,footer,section{display:flex;align-items:center;gap:5px;padding:9px}b{margin-right:auto;letter-spacing:2px}button,label{font:inherit;color:inherit;background:#26282e;border:none;padding:12px;border-radius:14px;cursor:pointer;white-space:nowrap}button:disabled{opacity:.35}.on,label{color:#151912;background:var(--a)}main{flex:1;min-height:100px;display:grid;place-items:center;background:#08090b;overflow:hidden;position:relative}canvas{position:absolute;max-width:100%;max-height:100%;touch-action:none;background:repeating-conic-gradient(#292a30 0 25%,#1b1c21 0 50%) 0/22px 22px}article{text-align:center;padding:18px}i{display:inline-block;width:80px;height:80px;border-radius:50%;background:linear-gradient(140deg,#ddffa7,#77c0ae 50%,#7964df);box-shadow:0 0 80px #9cc68735}p,small{color:#abb0bb}p{margin-bottom:34px}footer,section{overflow:auto}footer>*{flex:1;font-size:14px}section{display:block;max-height:35dvh}nav{overflow:auto;padding:4px}input{accent-color:var(--a);min-width:80px;flex:1}small{display:block;text-align:center;padding:7px}dialog{background:#202228;color:white;border:0;border-radius:20px}a{color:var(--a)}[hidden]{display:none}
 
-body{--a:#bd9bff;background:#15171b;font-family:system-ui}
+body{--a:#c5fa95;background:#15171b;font-family:system-ui}
 header{padding:10px 12px}header b{font-size:14px;letter-spacing:1px}
 button,label{font-weight:550;font-size:14px;min-height:42px;cursor:pointer}
 header button{font-size:18px;min-width:40px;padding:8px}
@@ -20,7 +20,7 @@ footer button.on{color:var(--a);background:#293329}
 footer button:before{display:block;font-size:21px;line-height:24px;content:attr(data-icon)}
 .tile{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px}
 .tile img{width:43px;height:43px;object-fit:cover;border-radius:10px}
-#saved{padding:2px 4px 6px;font-size:11px;color:#bd9bff}
+#saved{padding:2px 4px 6px;font-size:11px;color:#b9d7ae}
 #settings{max-width:min(360px,94vw)}#settings button{margin:4px}
 #settings::backdrop,dialog::backdrop{background:#000a}
 @media(max-height:520px){header{padding:2px}footer button:before{display:none}footer button{min-height:32px}section{max-height:27dvh}#info,#saved{padding:1px}}
@@ -82,120 +82,31 @@ section:has(.colorTabs) nav:not(.tabs) button{flex:1;padding:6px 5px}
 #warpBox nav button{flex:1}
 .gradientSample{height:36px;min-width:65px;flex:1;border-radius:9px;box-shadow:inset 0 0 0 1px #ffffff35}
 nav.tabs button{font-size:12px;padding-inline:4px}nav.tabs.colorTabs button{font-size:clamp(10px,3vw,12px)}
-dialog.manager{width:min(94vw,570px);max-height:86dvh;padding:14px;background:#17191d}
-.managerTop,.actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.managerTop{justify-content:space-between;margin-bottom:14px}
-.actions>*{flex:1;text-align:center;font-size:13px}
-.manager details,#settings details{background:#25292e;border-radius:14px;padding:12px;margin:12px 0}
-summary{cursor:pointer;padding:5px;color:var(--a)}
-.manager input[type=number]{background:#121418;color:white;border:1px solid #43494e;border-radius:8px;min-width:0;width:42%;padding:9px;font-size:16px}
-.manager input[type=text]{width:100%;margin-top:9px}
-.whiteOption{background:none;color:white;font-size:13px;padding:6px}
-#whiteCanvas{min-width:0;accent-color:var(--a)}
-.workCard{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid #393c40;text-align:left;align-items:center;overflow:visible}
-.workCard img{width:70px;height:70px;object-fit:contain;background:#0c0d10;border-radius:10px}
-.workCard small{text-align:left;padding:4px 0}
-.workCard strong,#saved,#workLink{overflow-wrap:anywhere}
-.workCard .actions{grid-column:1/-1}
-.workCard button{padding:7px;font-size:12px}
-#timeline button,#workLink:not([hidden]){display:block;width:100%;text-align:left;padding:12px;margin-top:6px}
-#settings{max-height:85dvh}
-#startProjects{display:block;margin:28px auto 0}
-#saved{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-#hud button{font-size:12px;padding-inline:5px;min-width:38px}#hud #selButton{flex:1;max-width:130px}
-#selBox{padding:12px}#selBox .managerTop{position:sticky;top:-12px;background:#17191d;z-index:3;padding:6px 0}
-#areaBody nav{font-size:13px;gap:5px;flex-wrap:wrap;overflow:visible}
-#areaBody nav button{flex:1;font-size:12px;padding:8px 6px}#areaBody nav select{max-width:100%;font-size:14px}
-#areaBody nav input{min-width:74px}#areaBody small{padding:6px;line-height:1.45}
-#selBox{margin:auto auto max(env(safe-area-inset-bottom,0px),var(--badge-space,0px));max-height:57dvh;border-radius:18px 18px 0 0}
-#selBox::backdrop{background:transparent}
-#areaBody nav.targets{flex-wrap:nowrap;overflow-x:auto}
-#areaBody nav.targets button{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-#areaBody .targets img{width:36px;height:36px;object-fit:contain;border-radius:6px;background:#313539}
-#selBox .managerTop{margin-bottom:2px}
-@media(max-height:510px){#selBox{max-height:78dvh}}
-#compare{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#hud{gap:3px;padding-inline:5px}#hud button{padding-inline:4px;min-width:34px}
-#histogram{height:96px;background:linear-gradient(90deg,#101214,#35383b);border-radius:10px;overflow:hidden}
-#box nav button{flex:1}#link{overflow-wrap:anywhere;margin:10px}#link button{margin-top:10px}
-@media(max-width:365px){#hud button{min-width:28px;font-size:11px;padding-inline:3px}}
-
-body{--a:#bd9bff;background:#0b0a0f;color:#f5f3fa;position:relative}
-header b{display:flex;align-items:center;gap:7px;font-size:17px;letter-spacing:-.5px}
-header em,article i{background:linear-gradient(135deg,#efe4ff 5%,#aa78ff 48%,#5431b8 90%);box-shadow:0 4px 36px #925aff44;border-radius:50%}
-header em{width:23px;height:23px}
-article i{width:66px;height:66px;box-shadow:0 0 80px #a777ff60}
-main{background:radial-gradient(ellipse at 50% 42%,#20192f,#070709 72%)}
-main.editing{background:#050506}
-button,select{background:#292730}
-button.on,label,#out{background:var(--a);color:#1a102c}
-#project,footer button.on{background:#302342;color:#d2b5ff}
-header #u,header #r{background:transparent;font-size:23px}
-#hud{background:transparent;justify-content:center;padding:6px;gap:3px}
-#hud button{border-radius:20px;font-size:12px;padding:5px 8px;background:#1f1d26}
-#hud button.on{background:#41305b;color:white}
-#info,#saved{color:#aba5ba}
-section,dialog,footer{background:#1b1922eb;border:1px solid #ffffff12;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-section{border-radius:22px;margin:0 5px;padding:8px}
-footer{border-radius:24px;margin:5px;padding:4px;background:#15141b}
-footer button{border-radius:19px;color:#beb9cc}
-footer button:before{font-size:23px;line-height:26px;margin-bottom:2px}
-nav.tabs,nav.tabs.colorTabs{display:flex;position:static;overflow-x:auto;background:transparent;scrollbar-width:none}
-nav.tabs button{flex:1 0 auto;padding:6px 11px;border-radius:18px}
-section.drawer{position:absolute;right:0;top:53px;bottom:69px;width:min(335px,85%);max-height:none;z-index:6;box-shadow:-12px 12px 45px #0009;overscroll-behavior:contain;animation:slideIn .2s ease-out}
-.drawerHead{display:flex;justify-content:space-between;align-items:center;padding:5px 6px;position:sticky;top:-8px;background:#201d29;z-index:3;font-size:17px;font-weight:650}
-.drawerHead button{min-height:36px;padding:7px 13px}
-.drawer nav{flex-wrap:wrap;overflow:visible}
-.drawer .tiles{display:grid;grid-template-columns:1fr 1fr;max-height:32dvh;overflow:auto;position:relative}
-.tiles .tile{grid-column:1/-1;font-size:14px}
-.drawer input[type=range]{min-width:65px}
-@keyframes slideIn{from{transform:translateX(50px);opacity:0}}
-body.expanded #hud{align-self:center;background:#18161e;border-radius:28px;margin:5px}
-@media(max-width:365px){header{padding:5px;gap:1px}header em{display:none}#hud button{min-width:36px;padding:4px}}
-@media(max-height:610px){section.drawer{top:3px;bottom:55px}footer{margin:2px;padding:1px}}
-@media(prefers-reduced-motion:reduce){section.drawer{animation:none}}
 </style>
-<header><b><em></em>Люмен</b><button id=project onclick="settingsDialog.showModal()">0.9 ☰</button><button id=u onclick="back()" disabled>↶</button><button id=r onclick="forward()" disabled>↷</button><button class=on id=out disabled onclick="showExport()">Экспорт</button></header>
-<main><article id=start><i></i><h2>Начните с фотографии</h2><p>Обработка прямо на устройстве</p><label for=file>＋ Открыть фото</label><button id=startProjects>Мои проекты</button><small style="margin-top:12px" id="offline">Для офлайн-режима откройте сайт по HTTPS</small></article><canvas hidden></canvas><canvas id=guide hidden></canvas></main><div id=hud hidden><button id=view>Холст</button><button id=fit aria-label="Сбросить масштаб холста">100%</button><button id=selButton>◌ Выделить</button><button id=compare aria-label="Удерживать для просмотра слоя без цветокоррекции">До</button><button id=fold>⌄</button><button id=expand>⛶</button></div>
+<header><b>◒ ЛЮМЕН</b><button id=project onclick="settingsDialog.showModal()">0.6 ☰</button><button id=u onclick="back()" disabled>↶</button><button id=r onclick="forward()" disabled>↷</button><button class=on id=out disabled onclick="box.showModal()">Экспорт</button></header>
+<main><article id=start><i></i><h2>Начните с фотографии</h2><p>Обработка прямо на устройстве</p><label for=file>＋ Открыть фото</label><small style="margin-top:30px" id="offline">Для офлайн-режима откройте сайт по HTTPS</small></article><canvas hidden></canvas><canvas id=guide hidden></canvas></main><div id=hud hidden><button id=view>Холст</button><button id=fit aria-label="Сбросить масштаб холста">100%</button><button id=fold>⌄</button><button id=expand>⛶</button></div>
 <input hidden type=file accept="image/*" id=file>
 <small id=info>Слои · Маски · Цветокоррекция</small><small id=saved hidden></small><section hidden></section><footer hidden></footer>
-<dialog id=box class=manager><div class=managerTop><b>Экспорт</b><button onclick="box.close()">Закрыть</button></div>
-<nav>Размер<select id=exportSize><option value=4096>Исходный</option><option value=2048>До 2048</option><option value=1080>До 1080</option></select></nav>
-<small id=outputSize></small><nav>Качество<input type=range min=10 max=100 id=quality value=94><span id=percent>94%</span></nav>
-<small>Качество для JPEG и WebP. PNG без потерь. В JPEG прозрачный фон станет белым.</small>
-<nav><button class=on onclick="save('png')">PNG</button><button onclick="save('jpeg')">JPEG</button><button onclick="save('webp')">WebP</button></nav><p id=link></p></dialog>
-<dialog id=settings><b>ЛЮМЕН · 0.9</b><p id=version>Проверка обновлений доступна онлайн.</p>
-<nav>Импорт<select id=importSize><option value=2048>До 2048 px</option><option value=4096>До 4096 px</option></select></nav><small>Для новых фото. 4096 требует больше памяти, особенно при работе со слоями.</small><button id=check>Проверить обновления</button>
-<button class=on id=fresh>Мои проекты</button><button id=timeTravel>История</button><button id=saveWork>Сохранить .lumen</button>
-<a hidden id=workLink></a><details><summary>Что нового в 0.9</summary>Нижняя панель инструментов, боковая панель слоёв и режим фокуса. Нажмите ⛶, чтобы скрыть панели, и ↙ для возврата.</details>
+<dialog id=box><h3>Сохранить результат</h3><button onclick="save('png')">PNG</button> <button onclick="save('jpeg')">JPEG</button> <button onclick="box.close()">Закрыть</button><p id=link></p></dialog>
+<dialog id=settings><b>ЛЮМЕН · 0.6</b><p id=version>Проверка обновлений доступна онлайн.</p>
+<button id=check>Проверить обновления</button>
+<button id=fresh>Новый проект</button><p>Один черновик сохраняется в этом браузере. Перед сменой устройства экспортируйте результат.</p>
 <button class=on onclick="settingsDialog.close()">Готово</button></dialog>
 <dialog id=aiProgress><b>Выделение · MediaPipe</b><p>Загружаем модель и обрабатываем фото на устройстве…</p><button onclick="this.closest('dialog').close()">Отменить</button></dialog><dialog id=warpBox><b>Перспектива и изгиб</b>
 <canvas id=warpPreview></canvas>
 <div id=warpControls></div>
 <small>Предпросмотр исходного слоя с маской. После применения маска станет частью изображения. Цвет и стиль останутся редактируемыми.</small>
-<nav><button onclick="warpBox.close()">Отмена</button><button id=warpApply class=on>Применить</button></nav></dialog><dialog id=projects class=manager>
-<div class=managerTop><b>Мои проекты</b><button onclick="libraryDialog.close()">Закрыть</button></div>
-<div class=actions><label for=newPhoto>＋ Из фото</label><label for=transfer>Открыть .lumen</label></div>
-<input hidden id=newPhoto type=file accept="image/*"><input hidden id=transfer type=file>
-<details><summary>Создать холст</summary>
-<input type=text id=workName placeholder="Название работы" maxlength=60>
-<nav><input aria-label="Ширина" id=workWidth type=number min=1 max=4096 value=1080> × <input aria-label="Высота" id=workHeight type=number min=1 max=4096 value=1350></nav>
-<label class=whiteOption><input type=checkbox id=whiteCanvas> Белый фон</label>
-<button id=createCanvas class=on>Создать</button></details>
-<small>Проекты хранятся в этом браузере. Скачайте .lumen для резервной копии.</small><div id=cards></div></dialog>
-<dialog id=historyBox class=manager><div class=managerTop><b>История</b><button onclick="this.closest('dialog').close()">Закрыть</button></div><small>Выберите шаг текущего сеанса. Новая правка заменяет последующие шаги.</small><div id=timeline></div></dialog>
-<dialog id=selBox class=manager><div class=managerTop><b>Выделение</b><button onclick="selBox.close()">Готово</button></div><div id=areaBody></div></dialog><script>
-const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),panel=$('section'),bar=$('footer'),file=$('#file'),box=$('dialog'),modes=['Слои','Монтаж','Маска','Свет','Цвет','Выделить','Кисть','Текст','Ретушь','Кривые','HSL','Эффекты','Пресеты','Фон','Удаление','Кожа','Пластика','Размытие','Выравнивание','Стиль','Градиент','Форма','Обрезка','Баланс','Локально','Гистограмма']
+<nav><button onclick="warpBox.close()">Отмена</button><button id=warpApply class=on>Применить</button></nav></dialog><script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),panel=$('section'),bar=$('footer'),file=$('#file'),box=$('dialog'),modes=['Слои','Монтаж','Маска','Свет','Цвет','Выделить','Кисть','Текст','Ретушь','Кривые','HSL','Эффекты','Пресеты','Фон','Удаление','Кожа','Пластика','Размытие','Выравнивание','Стиль','Градиент','Форма']
 let layers=[],idx=0,mode=0,past=[],future=[],brush=22,restore=false,drag,seq=0,url
-const current=()=>layers[idx],state=()=>[idx,layers.map(l=>({...l})),historyTitle,selectionMemory(),c.width,c.height],buttons=()=>{$('#u').disabled=!past.length;$('#r').disabled=!future.length}
-function mark(title){past.push(state());historyTitle=title||modes[mode];if(past.length>60)past.shift()
+const current=()=>layers[idx],state=()=>[idx,layers.map(l=>({...l}))],buttons=()=>{$('#u').disabled=!past.length;$('#r').disabled=!future.length}
+function mark(){past.push(state());if(past.length>25)past.shift()
 const unique=new Set(layers.map(l=>l.a));let total=0
 for(let i=past.length-1;i>=0;i--){
  for(const l of past[i][1])if(!unique.has(l.a)){unique.add(l.a);total+=l.a.width*l.a.height*4}
- for(const bits of [past[i][3]?.area,...(past[i][3]?.slots||[]).map(x=>x.bits),...past[i][1].map(l=>l.areaMask?.bits)])if(bits&&!unique.has(bits)){total+=bits.byteLength;unique.add(bits)}
  if(total>48000000&&i<past.length-1){past.splice(0,i+1);break}
 };future=[];buttons()}
-function load(s){selection=[];source=null;selecting=true;[idx,layers,historyTitle]=s;restoreMemory(s[3]);if(c.width!==s[4]||c.height!==s[5]){c.width=s[4];c.height=s[5];resetCrop();resetView()}ui();draw();buttons()}
+function load(s){selection=[];source=null;selecting=true;[idx,layers]=s;ui();draw();buttons()}
 function back(){future.push(state());load(past.pop())}
 function forward(){past.push(state());load(future.pop())}
 file.onchange=async()=>{
@@ -203,10 +114,10 @@ let f=file.files[0];if(!f)return;file.disabled=true
 file.value=''
 let img=new Image(),src=URL.createObjectURL(f)
 try{img.src=src;await img.decode()
-let k=Math.min(1,limit/Math.max(img.width,img.height)),a=document.createElement('canvas')
+let k=Math.min(1,2048/Math.max(img.width,img.height)),a=document.createElement('canvas')
 a.width=Math.max(1,Math.round(img.width*k));a.height=Math.max(1,Math.round(img.height*k));a.getContext('2d').drawImage(img,0,0,a.width,a.height)
-if(!layers.length){c.width=a.width;c.height=a.height;c.hidden=bar.hidden=false;$('#start').hidden=true;$('#out').disabled=false}else mark("Добавлено фото")
-idx=layers.length;layers.push({a,id:++seq,x:c.width/2,y:c.height/2,z:Math.min(c.width/a.width,c.height/a.height)*100,angle:0,opacity:100,light:0,contrast:0,sat:0,temp:0,hue:0,strokes:[]});mode=0;if(layers.length===1)folded=true;ui();draw()
+if(!layers.length){c.width=a.width;c.height=a.height;c.hidden=bar.hidden=false;$('#start').hidden=true;$('#out').disabled=false}else mark()
+idx=layers.length;layers.push({a,id:++seq,x:c.width/2,y:c.height/2,z:Math.min(c.width/a.width,c.height/a.height)*100,angle:0,opacity:100,light:0,contrast:0,sat:0,temp:0,hue:0,strokes:[]});mode=0;ui();draw()
 }catch(e){alert('Не удалось открыть фото. Попробуйте JPEG или PNG.')}finally{file.disabled=false;URL.revokeObjectURL(src)}}
 const tmp=document.createElement('canvas'),t=tmp.getContext('2d')
 const blends={'source-over':'Обычный',multiply:'Умножение',screen:'Экран',overlay:'Перекрытие','soft-light':'Мягкий свет',darken:'Затемнение',lighten:'Осветление',difference:'Разница',color:'Цветность'}
@@ -220,7 +131,7 @@ function duplicate(a){
  const b=surface(a.width,a.height);b.getContext('2d').drawImage(a,0,0);return b
 }
 function addRaster(a,x=c.width/2,y=c.height/2,z=100,angle=0){
- mark('Новый слой · '+modes[mode]);idx=layers.length
+ mark();idx=layers.length
  layers.push({id:++seq,a,x,y,z,angle,opacity:100,light:0,contrast:0,sat:0,temp:0,hue:0,strokes:[]})
  mode=1
 }
@@ -246,11 +157,11 @@ function trace(ctx,points){
 }
 function guides(){
  guide.hidden=true
- if(mode!==22&&!area&&mode!==5&&mode!==8&&mode!==13&&mode!==14)return
+ if(mode!==5&&mode!==8&&mode!==13&&mode!==14)return
  if(guide.width!==c.width||guide.height!==c.height){guide.width=c.width;guide.height=c.height}
- guide.hidden=false;pen.clearRect(0,0,c.width,c.height);if(mode===22){cropGuide();return}drawOutline()
+ guide.hidden=false;pen.clearRect(0,0,c.width,c.height)
  const scale=c.width/Math.max(1,c.getBoundingClientRect().width)
- pen.save();pen.lineWidth=scale*1.6;pen.strokeStyle='#bd9bff'
+ pen.save();pen.lineWidth=scale*1.6;pen.strokeStyle='#c5fa95'
  if((mode===13||mode===14)&&region&&regionOwner===current().a){
  const l=current()
  pen.translate(l.x,l.y);pen.rotate(l.angle*Math.PI/180);pen.scale(l.z/100,l.z/100)
@@ -318,7 +229,7 @@ function openWarp(l){
  const result=b.createImageData(W,H)
  warpPixels(b.getImageData(0,0,W,H).data,result.data,W,H,p)
  b.putImageData(result,0,0)
- mark('Деформация');l.a=full;delete l.areaMask;l.strokes=[];l.maskFade=null;l.maskInverse=false
+ mark();l.a=full;l.strokes=[];l.maskFade=null;l.maskInverse=false
  ui();draw()
  }
  warpBox.close()
@@ -329,7 +240,7 @@ function flipLayer(l,axis){
  const a=surface(l.a.width,l.a.height),b=a.getContext('2d')
  const hor=axis==='x'
  b.translate(hor?a.width:0,hor?0:a.height);b.scale(hor?-1:1,hor?1:-1);b.drawImage(l.a,0,0)
- mark('Отражение');mirrorArea(l,hor);l.a=a
+ mark();l.a=a
  l.strokes=l.strokes.map(s=>({...s,points:s.points.map(([x,y])=>hor?[a.width-x,y]:[x,a.height-y])}))
  if(l.maskFade)l.maskFade={...l.maskFade,angle:hor?180-l.maskFade.angle:-l.maskFade.angle}
 }
@@ -416,7 +327,7 @@ function extraUI(n,row,l){
 }
 function advancedMask(l,row){
  const n=row()
- btn(n,'Инверсия',()=>{mark('Инверсия маски');l.maskInverse=!l.maskInverse},!!l.maskInverse)
+ btn(n,'Инверсия',()=>{mark();l.maskInverse=!l.maskInverse},!!l.maskInverse)
  for(const [name,radial] of [['Переход',false],['Радиус',true]]){
  const active=l.maskFade?.radial===radial
  btn(n,name,()=>{mark();l.maskFade=active?null:{angle:90,radial}},active)
@@ -425,7 +336,6 @@ function advancedMask(l,row){
 }
 
 function applyMask(ctx,l,w,h,left=0,top=0){
-applyAreaMask(ctx,l,w,h,left,top)
 if(l.strokes.length||l.maskFade||l.maskInverse){
 let mask=surface(w,h);let b=mask.getContext('2d');b.translate(-left,-top)
 if(l.maskFade)b.fillStyle=gradientFor(b,l.a.width,l.a.height,l.maskFade.angle,l.maskFade.radial,'#000000','#00000000')
@@ -433,286 +343,21 @@ b.fillRect(left,top,w,h);b.fillStyle='#000';b.lineCap=b.lineJoin='round'
 for(let a of l.strokes){b.globalCompositeOperation=a.restore?'source-over':'destination-out';b.lineWidth=a.size;b.beginPath();for(let [x,y] of a.points)b.lineTo(x,y);b.stroke()}
 ctx.save();ctx.globalCompositeOperation=l.maskInverse?'destination-out':'destination-in';ctx.drawImage(mask,0,0);ctx.restore();mask.width=0}
 }
-let area=null,slots=[],locked=false,combine='replace',showOutline=true,outlineCache=null,brushBase=null
-const selBox=$('#selBox'),selButton=$('#selButton')
-function mapAlpha(src,w,h,W,H,l,toCanvas){
- const out=new Uint8Array(W*H),angle=l.angle*Math.PI/180,z=l.z/100
- const A=Math.cos(angle)*(toCanvas?1/z:z),B=Math.sin(angle)*(toCanvas?-1/z:z)
- const ox=toCanvas?l.x:W/2,oy=toCanvas?l.y:H/2,tx=toCanvas?w/2:l.x,ty=toCanvas?h/2:l.y
- for(let y=0,k=0;y<H;y++){
- const Y=y+.5-oy
- for(let x=0;x<W;x++,k++){
- const X=x+.5-ox,a=X*A-Y*B+tx-.5,b=X*B+Y*A+ty-.5
- if(a<-.5||b<-.5||a>=w-.5||b>=h-.5)continue
- const u=Math.max(0,Math.floor(a)),v=Math.max(0,Math.floor(b)),i=v*w+u,r=u+1<w?1:0,t=v+1<h?w:0
- const f=Math.max(0,a-u),g=Math.max(0,b-v)
- out[k]=Math.round((src[i]*(1-f)+src[i+r]*f)*(1-g)+(src[i+t]*(1-f)+src[i+t+r]*f)*g)
- }}
- return out
-}
-function toLayer(l){return mapAlpha(area,c.width,c.height,l.a.width,l.a.height,l,false)}
-function alphaOf(a){
- const pixels=a.getContext('2d').getImageData(0,0,a.width,a.height).data
- const values=new Uint8Array(a.width*a.height)
- for(let i=0;i<values.length;i++)values[i]=pixels[i*4+3]
- return values
-}
-function toWorld(a,l){return mapAlpha(alphaOf(a),a.width,a.height,c.width,c.height,l,true)}
-function mergeAreas(old,next,op){
- if(!old||op==='replace')return next
- const out=new Uint8Array(next.length)
- for(let i=0;i<out.length;i++)out[i]=op==='add'?Math.max(old[i],next[i]):op==='minus'?Math.max(0,old[i]-next[i]):Math.min(old[i],next[i])
- return out
-}
-function adjustArea(input,w,h,r,op){
- const tmp=new Uint8Array(input.length),out=new Uint8Array(input.length)
- function pass(src,dst,len,lines,step,stride){
- const q=new Int32Array(len)
- for(let i=0;i<lines;i++){
- let start=0,end=0,sum=0,off=i*stride
- for(let j=0;j<len+r;j++){
- if(j<len){
- const val=src[off+j*step];sum+=val
- while(end>start&&(op==='grow'?src[off+q[end-1]*step]<=val:src[off+q[end-1]*step]>=val))end--
- q[end++]=j
- }
- const left=j-2*r
- if(left>0)sum-=src[off+(left-1)*step]
- while(start<end&&q[start]<left)start++
- if(j>=r)dst[off+(j-r)*step]=op==='soft'?Math.round(sum/(Math.min(j,len-1)-Math.max(left,0)+1)):src[off+q[start]*step]
- }
- }}
- pass(input,tmp,w,h,1,w);pass(tmp,out,h,w,w,1);return out
-}
-function replaceArea(next,title,old=area,op='replace'){
- if(locked)return false
- const result=mergeAreas(old,next,op)
- mark(title);area=result.some(v=>v)?result:null;showOutline=true;outlineCache=null;selection=[];scheduleSave();return true
-}
-function fromPolygon(){
- if(selection.length<3||locked)return
- const a=surface(c.width,c.height),b=a.getContext('2d')
- trace(b,selection);b.fill()
- replaceArea(alphaOf(a),'Выделение · '+(shape==='rect'?'прямоугольник':'лассо'),area,combine);a.width=0
-}
-function captureRegion(){
- if(locked||!region||regionOwner!==current().a)return
- replaceArea(toWorld(region,current()),'Выделение объекта',brushBase,combine)
-}
-function drawOutline(){
- if(!area||!showOutline)return
- const w=c.width,h=c.height,px=Math.max(1,Math.round(w/Math.max(1,c.getBoundingClientRect().width)))
- if(!outlineCache||outlineCache.src!==area||outlineCache.px!==px){
- const a=surface(w,h),ctx=a.getContext('2d'),im=ctx.createImageData(w,h),d=im.data
- for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){
- const v=area[i];if(!v)continue
- const threshold=100;if(v<threshold)continue
- const edge=x<px||y<px||x>=w-px||y>=h-px||area[i-px]<threshold||area[i+px]<threshold||area[i-w*px]<threshold||area[i+w*px]<threshold
- if(edge){const color=(Math.floor((x+y)/(px*5))%2)?255:15
- d[i*4]=d[i*4+1]=d[i*4+2]=color;d[i*4+3]=255}
- }
- ctx.putImageData(im,0,0);outlineCache={src:area,px,a}
- }
- pen.drawImage(outlineCache.a,0,0)
-}
-function maskAmount(v,kind,strength){return Math.round((kind==='keep'?255-v:v)*strength/100)}
-function applyAreaMask(ctx,l,w,h,left,top){
- const m=l.areaMask
- if(!m||!m.strength)return
- const img=ctx.getImageData(0,0,w,h),d=img.data
- for(let y=0,i=3;y<h;y++)for(let x=0;x<w;x++,i+=4)d[i]*=1-maskAmount(m.bits[(top+y)*l.a.width+x+left],m.kind,m.strength)/255
- ctx.putImageData(img,0,0)
-}
-function mirrorArea(l,hor){
- if(!l.areaMask)return
- const w=l.a.width,h=l.a.height,old=l.areaMask.bits,bits=new Uint8Array(old.length)
- for(let i=0;i<bits.length;i++)bits[i]=old[hor?i+w-1-2*(i%w):(h-1-Math.floor(i/w))*w+i%w]
- l.areaMask={...l.areaMask,bits}
-}
-function selectionPixels(l){
- const bits=toLayer(l),w=l.a.width,h=l.a.height
- let x=w,y=h,right=-1,bottom=-1
- for(let j=0,i=0;j<h;j++)for(let k=0;k<w;k++,i++)if(bits[i]){
- x=Math.min(x,k);y=Math.min(y,j);right=Math.max(right,k);bottom=Math.max(bottom,j)
- }
- if(right<0){alert('Выделение не пересекает выбранный слой');return null}
- return {bits,x,y,w:right-x+1,h:bottom-y+1}
-}
-function extract(cut,direct=false){
- const l=current();if(!area)return
- const box=selectionPixels(l);if(!box)return
- const {x,y,w,h,bits}=box,a=surface(w,h),b=a.getContext('2d')
- b.drawImage(l.a,-x,-y);applyMask(b,l,w,h,x,y)
- const im=b.getImageData(0,0,w,h)
- for(let j=0,i=3;j<h;j++)for(let k=0;k<w;k++,i+=4)im.data[i]*=bits[(j+y)*l.a.width+k+x]/255
- b.putImageData(im,0,0)
+function extract(cut){
+ const l=current(),pts=selection.map(p=>localPoint(p))
+ const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y)
+ const x=Math.max(0,Math.floor(Math.min(...xs))),y=Math.max(0,Math.floor(Math.min(...ys)))
+ const w=Math.min(l.a.width,Math.ceil(Math.max(...xs)))-x,h=Math.min(l.a.height,Math.ceil(Math.max(...ys)))-y
+ if(w<1||h<1){alert('Обведите фрагмент внутри слоя');return}
+ const a=surface(w,h),ctx=a.getContext('2d')
+ ctx.save();ctx.translate(-x,-y);trace(ctx,pts);ctx.clip();ctx.drawImage(l.a,0,0);ctx.restore();applyMask(ctx,l,w,h,x,y)
  const pos=globalPoint({x:x+w/2,y:y+h/2})
  clip={a,pos,z:l.z,angle:l.angle,...settingsFor(l),opacity:l.opacity}
- if(cut)filterArea(l,bits,'delete',100,0)
- if(direct)pasteClip()
-}
-function filterArea(l,bits,kind,strength,tone){
- const a=duplicate(l.a),ctx=a.getContext('2d'),im=ctx.getImageData(0,0,a.width,a.height),d=im.data
- const blur=kind==='blur'?smoothPixels(d,a.width,a.height,Math.max(1,Math.round(strength*.4))):null
- for(let i=0,j=0;i<d.length;i+=4,j++){
- if(!bits[j])continue
- const f=bits[j]/255
- if(kind==='delete'){d[i+3]*=1-f;continue}
- const y=.299*d[i]+.587*d[i+1]+.114*d[i+2]
- for(let k=0;k<3;k++){
- const v=d[i+k],next=blur?blur[i+k]:y+(v-y)*(1+tone/100)+strength*1.5
- d[i+k]=v+(next-v)*f
- }}
- ctx.putImageData(im,0,0)
- mark(kind==='delete'?'Удаление области':blur?'Размытие области':'Цвет области');l.a=a
-}
-function resetTemp(){region=regionOwner=brushBase=null;selection=[];outlineCache=null}
-function clearArea(){
- if(locked)return
- mark('Снять выделение');area=null;combine='replace';resetTemp()
-}
-function syncBadge(){
- selButton.textContent=locked?'🔒 Область':area?'◌ Область':'◌ Выделить'
- selButton.classList.toggle('on',!!area)
-}
-selButton.onclick=()=>{
- if(!layers.length||stroke||drag||pendingAI)return
- renderAreaBox();selBox.showModal()
-}
-function renderAreaBox(){
- const body=$('#areaBody');body.innerHTML=''
- const row=()=>body.appendChild(document.createElement('nav'))
- const l=current()
- function act(parent,label,fn,on=false,off=false){
- const b=document.createElement('button');b.textContent=label;b.className=on?'on':'';b.disabled=off
- b.onclick=()=>{fn();ui();draw();renderAreaBox()};parent.append(b);return b
+ if(cut){
+ mark();l.a=duplicate(l.a);const b=l.a.getContext('2d')
+ trace(b,pts);b.globalCompositeOperation='destination-out';b.fill();b.globalCompositeOperation='source-over'
  }
- function note(text){const el=document.createElement('small');el.textContent=text;body.append(el)}
- const target=row();target.append('Цель')
- choose(target,layers.map(a=>'Слой №'+a.id+(a.folder?' · '+a.folder:'')+(a.hidden?' · скрыт':'')),String(idx),v=>{idx=+v;folderFilter='';resetTemp();ui();draw();renderAreaBox()})
- const strip=row();strip.className='targets'
- for(let i=layers.length-1;i>=0;i--){
- const item=layers[i],b=act(strip,'№'+item.id,()=>{idx=i;folderFilter='';resetTemp()},i===idx)
- if(!thumbs.has(item.a)){
- const thumb=surface(76,76),scale=76/Math.max(item.a.width,item.a.height)
- const w=item.a.width*scale,h=item.a.height*scale
- thumb.getContext('2d').drawImage(item.a,(76-w)/2,(76-h)/2,w,h)
- thumbs.set(item.a,thumb.toDataURL())
- }
- const icon=new Image();icon.src=thumbs.get(item.a);icon.alt='Слой '+item.id;b.prepend(icon)
- if(item.hidden)b.style.opacity='.55'
- }
- const tool=row()
- act(tool,'Лассо',()=>{mode=5;shape='free';folded=viewOnly=expanded=false;selBox.close()},false,locked)
- act(tool,'Человек / фон',()=>{mode=13;folded=viewOnly=expanded=false;selBox.close()},false,locked)
- act(tool,'По слою',()=>{const a=maskedCopy(l);replaceArea(toWorld(a,l),'По прозрачности',area,combine);a.width=0;resetTemp()},false,locked)
- const modesRow=row()
- choose(modesRow,{replace:'Новое выделение',add:'Добавить область',minus:'Вычесть область',cross:'Пересечение'},combine,v=>{combine=v;resetTemp();guides()})
- if(area){
- act(modesRow,locked?'🔒 Открепить':'Закрепить',()=>{locked=!locked;resetTemp()},locked)
- const primary=row()
- act(primary,'Скрыть маской',()=>mask('hide'),true,l.hidden)
- act(primary,'Оставить маской',()=>mask('keep'),false,l.hidden)
- }else note('Обведите объект лассо или выберите «Человек / фон». Для вырезанного слоя с прозрачностью нажмите «По слою».')
- let strength=100
- function mask(kind){
- const bits=toLayer(l)
- if(!bits.some(v=>v))return alert('Выделение не пересекает слой')
- mark('Маска · №'+l.id);l.areaMask={bits,kind,strength};showOutline=false;resetTemp()
- }
- if(area||l.areaMask){
- strength=l.areaMask?.strength??100
- const p=row(),v=document.createElement('input'),o=document.createElement('span')
- v.type='range';v.min=0;v.max=100;v.value=strength;o.textContent=strength+'%'
- p.append('Маска',v,o);let moving=false
- v.oninput=()=>{strength=+v.value;o.textContent=strength+'%';if(l.areaMask){if(!moving)mark('Сила маски');moving=true;l.areaMask={...l.areaMask,strength};preview()}}
- v.onchange=()=>{moving=false;draw()}
- if(l.areaMask){
- note('На слое №'+l.id+' есть маска области. Новая заменит её.')
- act(p,'Снять маску',()=>{mark('Снять маску');delete l.areaMask})
- }
- }
- const bank=row()
- if(slots.length){
- const menu=choose(bank,slots.map(s=>s.name),'0',()=>{})
- act(bank,'Загрузить',()=>{replaceArea(slots[+menu.value].bits,'Загрузить область',area,combine);resetTemp()},false,locked)
- act(bank,'×',()=>{if(confirm('Удалить сохранённую область?')){mark('Удаление области');slots=slots.filter((_,i)=>i!==+menu.value)}})
- }
- act(bank,'Сохранить',()=>{
- const name=prompt('Название области','Область '+(slots.length+1))
- if(!name?.trim())return
- mark('Сохранение области');slots=[{name:cleanName(name),bits:area},...slots]
- },false,!area||slots.length>=6)
- if(!area)return
- const r=row()
- act(r,showOutline?'Скрыть контур':'Показать контур',()=>showOutline=!showOutline)
- act(r,'Инверсия',()=>{replaceArea(area.map(v=>255-v),'Инверсия');resetTemp()},false,locked)
- act(r,'Снять выделение',clearArea,false,locked)
- if(!locked){
- const adj=row(),rad=document.createElement('input'),out=document.createElement('span')
- rad.type='range';rad.min=1;rad.max=60;rad.value=5;out.textContent='5 px';rad.oninput=()=>out.textContent=rad.value+' px';adj.append('Радиус',rad,out)
- const p=row()
- for(const [op,title] of [['soft','Растушёвка'],['grow','Расширить'],['shrink','Сжать']])act(p,title,()=>{replaceArea(adjustArea(area,c.width,c.height,+rad.value,op),title);resetTemp()})
- }
- const copy=row()
- act(copy,'На новый слой',()=>{extract(false,true);selBox.close()},false,l.hidden)
- act(copy,'Удалить пиксели',()=>{if(confirm('Удалить выделенные пиксели слоя №'+l.id+'?')){const part=selectionPixels(l);if(part)filterArea(l,part.bits,'delete',100,0)}},false,l.hidden)
- function param(name,min,max,val){
- const p=row(),v=document.createElement('input'),o=document.createElement('span')
- v.type='range';v.min=min;v.max=max;v.value=val;o.textContent=val
- v.oninput=()=>o.textContent=v.value;p.append(name,v,o);return v
- }
- const light=param('Яркость',-100,100,0),sat=param('Насыщенность',-100,100,0),blur=param('Размытие',1,100,25)
- const fx=row()
- for(const [title,kind] of [['Применить цвет','color'],['Размыть','blur']])act(fx,title,()=>{
- const part=selectionPixels(l);if(!part)return
- filterArea(l,part.bits,kind,kind==='blur'?+blur.value:+light.value,+sat.value);selBox.close()
- },false,l.hidden)
-}
-function selectionMemory(){
- return {area,slots,locked,showOutline}
-}
-function restoreMemory(saved){
- area=saved?.area||null;slots=saved?.slots||[];locked=!!area&&!!saved?.locked;showOutline=saved?.showOutline!==false;combine='replace';resetTemp()
-}
-function packMasks(data,meta,chunks){
- const records=[]
- function pack(bits){
- if(!bits)return null
- let i=records.indexOf(bits)
- if(i<0){i=records.length;records.push(bits);chunks.push(bits)}
- return i
- }
- const m=data.selectionState||{}
- meta.selectionState={area:pack(m.area),locked:!!m.locked,showOutline:m.showOutline!==false,slots:(m.slots||[]).map(s=>({name:s.name,ref:pack(s.bits)}))}
- for(const l of meta.layers)if(l.areaMask)l.areaMask={...l.areaMask,bits:pack(l.areaMask.bits)}
- meta.alphaSizes=records.map(v=>v.length)
- if(records.length)meta.version=2
-}
-async function unpackMasks(data,f,off,invalid){
- if(data.version===1){
- if(data.layers.some(l=>l.areaMask))invalid()
- return null
- }
- const sizes=data.alphaSizes,mem=data.selectionState
- if(!Array.isArray(sizes)||sizes.length>107||!Array.isArray(mem?.slots)||mem.slots.length>6)invalid()
- const arrays=[]
- for(const size of sizes){
- if(!Number.isInteger(size)||size<1||size>16777216||off+size>f.size)invalid()
- arrays.push(new Uint8Array(await f.slice(off,off+size).arrayBuffer()));off+=size
- }
- if(off!==f.size)invalid()
- function bits(i,size=data.width*data.height){
- if(!Number.isInteger(i)||arrays[i]?.length!==size)invalid()
- return arrays[i]
- }
- for(const l of data.layers)if(l.areaMask){
- const m=l.areaMask
- if(!['hide','keep'].includes(m.kind)||!Number.isInteger(m.strength)||m.strength<0||m.strength>100)invalid()
- const h=new DataView(await l.blob.slice(0,24).arrayBuffer())
- m.bits=bits(m.bits,h.getUint32(16)*h.getUint32(20))
- }
- return {area:mem.area===null?null:bits(mem.area),locked:!!mem.locked,showOutline:mem.showOutline!==false,slots:mem.slots.map(v=>({name:cleanName(v.name),bits:bits(v.ref)}))}
+ selection=[]
 }
 function pasteClip(){
  const {a,pos,z,angle,...settings}=clip
@@ -725,13 +370,13 @@ function toolsUI(n,row,slider,l){
  guides()
  const hint=s=>$('#info').textContent=l.hidden?'Слой скрыт · включите его в разделе «Слои»':s
  if(mode===5){
- hint(locked?'Выделение закреплено':area?'Цель №'+l.id+' · нажмите «Область» для маски':'Обведите объект · затем нажмите «Область»')
+ hint(clip?'Фрагмент в буфере · вставьте на новый слой':'Обведите часть выбранного слоя')
  btn(n,'Лассо',()=>{shape='free';selection=[]},shape==='free')
  btn(n,'Прямоугольник',()=>{shape='rect';selection=[]},shape==='rect')
- btn(n,'Снять',clearArea,false,locked||!area)
+ btn(n,'Снять',()=>selection=[])
  n=row()
- btn(n,'Копировать',()=>extract(false),false,!area||l.hidden)
- btn(n,'Вырезать',()=>extract(true),false,!area||l.hidden)
+ btn(n,'Копировать',()=>extract(false),false,selection.length<3||l.hidden)
+ btn(n,'Вырезать',()=>extract(true),false,selection.length<3||l.hidden)
  btn(n,'Вставить',pasteClip,!!clip,!clip)
  }else if(mode===6){
  hint('Рисование на слое №'+l.id+' · ↶ отменяет мазок')
@@ -897,7 +542,7 @@ function setRegion(l,mask,w,h){
  for(let i=0;i<mask.length;i++){im.data[i*4]=90;im.data[i*4+1]=255;im.data[i*4+2]=189;im.data[i*4+3]=mask[i]}
  b.putImageData(im,0,0)
  region=null;maskSurface(l).getContext('2d').drawImage(a,0,0,l.a.width,l.a.height)
- a.width=0;action='plus';brushBase=area;captureRegion();ui()
+ a.width=0;action='plus';ui()
 }
 function applyRegion(operation){
  const l=current()
@@ -923,7 +568,7 @@ function applyRegion(operation){
 }
 async function aiSelect(p){
  const l=current(),original=l.a,id=p?'magic_touch':'selfie_segmenter'
- if(pendingAI||locked)return
+ if(pendingAI)return
  pendingAI=true
  const trigger=$('#aiProgress');trigger.showModal()
  let timeout
@@ -958,7 +603,6 @@ async function aiSelect(p){
 function beginEffect(e){
  const l=current(),p=localPoint(point(e)),original=l.a
  if(p.x<0||p.y<0||p.x>=original.width||p.y>=original.height)return
- if(mode===13&&(!region||regionOwner!==l.a))brushBase=area
  if(mode===13&&action==='ai'){aiSelect(p);return}
  if(mode===13&&action==='wand'){
  const w=original.width,h=original.height
@@ -1005,7 +649,6 @@ function effectUI(n,row,l,slider){
  v.oninput=()=>{o.textContent=v.value;set(+v.value)};p.append(name,v,o)
  }
  if(mode===13||mode===14){
- if(mode===13&&locked){hint('Область закреплена · выберите целевой слой');btn(n,'Открыть область',()=>selButton.onclick());return}
  if(mode===13){
  hint(action==='wand'?'Коснитесь области похожего цвета':action==='ai'?'Коснитесь объекта · для модели нужен интернет':'Зелёным отмечено выделение')
  btn(n,'Человек · ИИ',()=>aiSelect(null),false,l.hidden||pendingAI)
@@ -1015,7 +658,7 @@ function effectUI(n,row,l,slider){
  }else hint('Закрасьте лишнее и нажмите «Заполнить»')
  btn(n,'＋ Кисть',()=>action='plus',action==='plus')
  btn(n,'− Кисть',()=>action='minus',action==='minus')
- btn(n,'Снять',()=>{if(mode===13)clearArea();region=null;regionOwner=null;action=mode===13?'wand':'plus'},false,mode===13&&locked)
+ btn(n,'Снять',()=>{region=null;regionOwner=null;action=mode===13?'wand':'plus'})
  if(mode===14)btn(n,'Заполнить',()=>applyRegion('fill'),!!region,!region)
  if(mode===13){
  const p=row()
@@ -1035,7 +678,6 @@ let regionMode=-1
 
 function advance(e){
  const s=stroke;if(!s||e.pointerId!==s.id)return
- if(mode===24){const p=localPoint(point(e)),start=s.last,count=Math.min(100,Math.max(1,Math.ceil(Math.hypot(p.x-start.x,p.y-start.y)/Math.max(1,s.radius*.35))));for(let i=1;i<=count;i++)localDab(s,{x:start.x+(p.x-start.x)*i/count,y:start.y+(p.y-start.y)*i/count});s.last=p;if(!s.frame)s.frame=requestAnimationFrame(()=>{s.frame=0;draw()});return}
  if(mode>=13)return advanceEffect(s,e)
  if(mode===5){
  const p=point(e),a=selection[0]
@@ -1051,8 +693,7 @@ function advance(e){
 }
 function beginTool(e){
  if(stroke||current().hidden||mode===7||e.button>0)return
- if(locked&&(mode===5||mode===13)){quiet(false);$('#info').textContent='Сначала открепите выделение в «Область»';return}
- if(mode>=13&&mode!==24)return beginEffect(e)
+ if(mode>=13)return beginEffect(e)
  const l=current(),p=localPoint(point(e))
  if(mode===8&&selecting){
  if(p.x<0||p.x>=l.a.width||p.y<0||p.y>=l.a.height)return
@@ -1065,22 +706,18 @@ function beginTool(e){
  l.a=duplicate(original)
  const radius=Math.min(brush*c.width/c.getBoundingClientRect().width*50/l.z,mode===8&&heal?128:1024)
  stroke={id:e.pointerId,original,start:p,last:p,radius,ctx:l.a.getContext('2d'),frame:0}
- if(mode===24){stroke.coverage=new Uint8Array(original.width*original.height);stroke.boundary=area?toLayer(l):null}
  advance(e)
 }
 function endTool(e){
  if(!stroke||stroke.id!==e.pointerId)return
  quiet(false)
  if(stroke.frame)cancelAnimationFrame(stroke.frame)
- if(mode===5&&e.type!=='pointercancel')fromPolygon()
- if(mode===5)selection=[]
- if(mode===13)captureRegion()
  stroke=null;ui();draw()
 }
 
 const flat=[0,64,128,192,255], bands=['Красный','Оранжевый','Жёлтый','Зелёный','Бирюзовый','Синий','Фиолетовый','Пурпурный']
 const centers=[0,30,60,120,180,240,275,315,360]
-const neutral={wb:null,tint:0,denoise:0,light:0,contrast:0,sat:0,temp:0,hue:0,shadows:0,highlights:0,sharp:0,grain:0,vignette:0,curves:{},hsl:{}}
+const neutral={light:0,contrast:0,sat:0,temp:0,hue:0,shadows:0,highlights:0,sharp:0,grain:0,vignette:0,curves:{},hsl:{}}
 function settingsFor(l){return Object.fromEntries(Object.keys(neutral).map(k=>[k,l[k]??neutral[k]]))}
 function lut(values=flat){
  const table=new Uint8ClampedArray(256)
@@ -1113,11 +750,7 @@ function selective(d,j,b){
  d[j+2]=255*(m+(h<2?0:h<3?X:h<5?C:X))
 }
 function finishPixels(d,w,h,l){
- const {shadows,highlights,sharp,grain,vignette,hsl,curves,wb,tint,denoise}=settingsFor(l)
- if(wb||tint)for(let j=0;j<d.length;j+=4){
- d[j]=d[j]*(wb?.[0]??1)+tint*.2;d[j+1]=d[j+1]*(wb?.[1]??1)-tint*.4;d[j+2]=d[j+2]*(wb?.[2]??1)+tint*.2
- }
- if(denoise)reduceNoise(d,w,h,denoise)
+ const {shadows,highlights,sharp,grain,vignette,hsl,curves}=settingsFor(l)
  const bandsTable=Object.keys(hsl).length?hueBand(hsl):null
  const maps=Object.keys(curves).length?['r','g','b'].map(key=>{
  const main=lut(curves.rgb),channel=lut(curves[key]);return main.map(v=>channel[v])
@@ -1159,7 +792,7 @@ function rangeControl(row,label,value,min,max,change){
  p.className='adjust';v.type='range';v.min=min;v.max=max;v.value=value;v.setAttribute('aria-label',label)
  out.textContent=value;p.append(label,v,out)
  let active=false
- v.oninput=()=>{if(!active)mark(label);active=true;out.textContent=v.value;change(+v.value);preview()}
+ v.oninput=()=>{if(!active)mark();active=true;out.textContent=v.value;change(+v.value);preview()}
  v.onchange=()=>{active=false;draw()}
 }
 const presetKey='lumen-personal-looks-04'
@@ -1176,7 +809,7 @@ function colorPanel(n,row,l){
  }
  if(mode===3)sliders([['light','Свет ×100',-200,200],['contrast','Контраст'],['shadows','Тени'],['highlights','Света']])
  if(mode===4)sliders([['sat','Насыщенность'],['temp','Теплота'],['hue','Оттенок',-180,180]])
- if(mode===11)sliders([['sharp','Резкость',0],['denoise','Шумоподавление',0],['grain','Зерно',0],['vignette','Виньетка']])
+ if(mode===11)sliders([['sharp','Резкость',0],['grain','Зерно',0],['vignette','Виньетка']])
  if(mode===9){
  choose(n,{rgb:'RGB',r:'Красный',g:'Зелёный',b:'Синий'},channel,v=>{channel=v;ui()})
  btn(n,'Сброс канала',()=>{mark();const next={...l.curves};delete next[channel];l.curves=next})
@@ -1184,7 +817,7 @@ function colorPanel(n,row,l){
  const read=()=>l.curves?.[channel]||flat
  const plot=()=>{
  const points=read().map((v,i)=>flat[i]+','+(255-v)).join(' ')
- graph.innerHTML='<svg viewBox="0 0 255 255" preserveAspectRatio="none" width="100%" height="100%"><path d="M0 255L255 0" stroke="#66717e" stroke-dasharray="4 5"/><polyline points="'+points+'" fill="none" stroke="'+({rgb:'#bd9bff',r:'#ff8888',g:'#6de6a6',b:'#88baff'})[channel]+'" stroke-width="3" vector-effect="non-scaling-stroke"/>'+read().map((v,i)=>'<circle cx="'+flat[i]+'" cy="'+(255-v)+'" r="5" fill="white"/>').join('')+'</svg>'
+ graph.innerHTML='<svg viewBox="0 0 255 255" preserveAspectRatio="none" width="100%" height="100%"><path d="M0 255L255 0" stroke="#66717e" stroke-dasharray="4 5"/><polyline points="'+points+'" fill="none" stroke="'+({rgb:'#c5fa95',r:'#ff8888',g:'#6de6a6',b:'#88baff'})[channel]+'" stroke-width="3" vector-effect="non-scaling-stroke"/>'+read().map((v,i)=>'<circle cx="'+flat[i]+'" cy="'+(255-v)+'" r="5" fill="white"/>').join('')+'</svg>'
  }
  let selected=-1,id
  function edit(e){
@@ -1234,17 +867,15 @@ let lastGrade=null
 function draw(){
 if(nextDraw){cancelAnimationFrame(nextDraw);nextDraw=0}
 if(lastGrade&&lastGrade.source!==current()?.a)lastGrade=null
-if(!before)scheduleSave()
+scheduleSave()
 g.clearRect(0,0,c.width,c.height)
 for(let l of layers){
 if(l.hidden)continue
-let w=l.a.width,h=l.a.height
+let w=tmp.width=l.a.width,h=tmp.height=l.a.height
+t.drawImage(l.a,0,0)
 const basic=l.light||l.contrast||l.sat||l.temp||l.hue
-const grade=!(before&&current()===l)&&(basic||l.tint||l.wb||l.denoise||l.shadows||l.highlights||l.sharp||l.grain||l.vignette||Object.keys(l.hsl||{}).length||Object.keys(l.curves||{}).length)
-const plain=!grade&&!l.areaMask&&!l.maskFade&&!l.maskInverse&&!l.strokes.length&&!l.shadow&&!l.outline
-if(!plain){tmp.width=w;tmp.height=h;t.drawImage(l.a,0,0)}
-if(grade){
-const cacheable=l===current()&&!stroke&&w*h<=4300000
+if(basic||l.shadows||l.highlights||l.sharp||l.grain||l.vignette||Object.keys(l.hsl||{}).length||Object.keys(l.curves||{}).length){
+const cacheable=l===current()&&!stroke
 const gradeKey=cacheable?JSON.stringify(settingsFor(l)):''
 if(cacheable&&lastGrade?.source===l.a&&lastGrade.key===gradeKey){
  t.putImageData(lastGrade.image,0,0)
@@ -1258,23 +889,19 @@ d[j]=base+F*((R-m)*C+(B-G)*S)+l.temp*.5
 d[j+1]=base+F*((G-m)*C+(R-B)*S)
 d[j+2]=base+F*((B-m)*C+(G-R)*S)-l.temp*.5}
 finishPixels(d,w,h,l);t.putImageData(im,0,0);if(cacheable)lastGrade={source:l.a,key:gradeKey,image:im}}}
-if(!plain)applyMask(t,l,w,h)
-g.save();g.translate(l.x,l.y);g.rotate(l.angle*Math.PI/180);g.scale(l.z/100,l.z/100);g.globalAlpha=l.opacity/100;g.globalCompositeOperation=l.blend||'source-over';if(plain)g.drawImage(l.a,-w/2,-h/2);else drawLayer(l,w,h);g.restore()}
-if(tmp.width*tmp.height>4300000)tmp.width=0
-histogram()
+applyMask(t,l,w,h)
+g.save();g.translate(l.x,l.y);g.rotate(l.angle*Math.PI/180);g.scale(l.z/100,l.z/100);g.globalAlpha=l.opacity/100;g.globalCompositeOperation=l.blend||'source-over';drawLayer(l,w,h);g.restore()}
 }
 function btn(parent,name,fn,on=false,off=false){let b=document.createElement('button');b.textContent=name;b.className=on?'on':'';b.disabled=off;b.onclick=()=>{fn();ui();draw()};parent.append(b);return b}
-function ui(){syncBadge();if($('#workLink'))$('#workLink').hidden=true;try{renderTools()}finally{layout()}}
+function ui(){try{renderTools()}finally{layout()}}
 function renderTools(){
-if(mode!==23)pipette=false
 stage.classList.add('editing');panel.hidden=false;let l=current();panel.innerHTML=bar.innerHTML=''
 $('#info').textContent=c.width+' × '+c.height+' · №'+l.id+(l.hidden?' скрыт':mode===1?' · 1 — сдвиг · 2 — размер и поворот':mode===2?' · Проведите по фото':' · Два пальца — размер и поворот')
 toolbar()
 let row=()=>panel.appendChild(document.createElement('nav')),n=row()
-function slider(title,key,min,max){let p=row(),v=document.createElement('input'),o=document.createElement('span');v.type='range';v.min=min;v.max=max;v.value=key?l[key]:brush;o.textContent=Math.round(+v.value);p.append(title,v,o);let changed=false;v.oninput=()=>{if(key){if(!changed)mark(title);changed=true;l[key]=+v.value;draw()}else brush=+v.value;o.textContent=v.value};v.onchange=()=>changed=false}
+function slider(title,key,min,max){let p=row(),v=document.createElement('input'),o=document.createElement('span');v.type='range';v.min=min;v.max=max;v.value=key?l[key]:brush;o.textContent=Math.round(+v.value);p.append(title,v,o);let changed=false;v.oninput=()=>{if(key){if(!changed)mark();changed=true;l[key]=+v.value;draw()}else brush=+v.value;o.textContent=v.value};v.onchange=()=>changed=false}
 toolsUI(n,row,slider,l)
 if(mode>=18){region=regionOwner=null;regionMode=-1}
-if(mode>=22)return proUI(n,row,l,slider)
 if(mode===21){$('#info').textContent='Перспектива · наклон · изгиб';btn(n,'Открыть предпросмотр',()=>openWarp(l),true);return}
 if(mode>=18)return extraUI(n,row,l)
 if(mode>=13)return effectUI(n,row,l,slider)
@@ -1282,13 +909,10 @@ if(regionMode!==-1){region=regionOwner=null;regionMode=-1}
 if(mode===3||mode===4||mode>=9)return colorPanel(n,row,l)
 if(mode>=5)return
 if(!mode){
-const head=document.createElement("div");head.className="drawerHead";head.textContent="Слои · "+layers.length;btn(head,"Готово",()=>folded=true,true);panel.prepend(head);n.className="tiles"
-groupPanel(row,l)
 btn(n,'＋ Фото',()=>file.click());btn(n,'＋ Слой',()=>{addRaster(surface(c.width,c.height));mode=6;erase=false})
 
 layers.forEach((a,i)=>{
- if(folderFilter&&a.folder!==folderFilter)return
- const b=btn(n,(a.areaMask?'◐ ':'')+(a.folder?'▱ ':'')+'№'+a.id+(a.hidden?' ◌':''),()=>idx=i,i===idx)
+ const b=btn(n,'№'+a.id+(a.hidden?' ◌':''),()=>idx=i,i===idx)
  b.classList.add('tile')
  if(!thumbs.has(a.a)){
  const mini=document.createElement('canvas');mini.width=mini.height=90
@@ -1297,26 +921,22 @@ layers.forEach((a,i)=>{
  thumbs.set(a.a,mini.toDataURL())
  }
  const pic=new Image();pic.src=thumbs.get(a.a);pic.alt='Слой '+a.id;b.prepend(pic)
- if(i===idx)n.scrollTop=Math.max(0,b.offsetTop-n.clientHeight+60)
+ if(i===idx)n.scrollLeft=Math.max(0,b.offsetLeft-n.clientWidth+110)
 })
-n=row();btn(n,l.hidden?'Показать':'Скрыть',()=>{mark('Видимость слоя');l.hidden=!l.hidden})
-for(let d of [1,-1])btn(n,d>0?'Выше':'Ниже',()=>{mark('Порядок слоёв');layers.splice(idx,1);idx+=d;layers.splice(idx,0,l)},false,!layers[idx+d])
-btn(n,'Удалить',()=>{mark('Удаление слоя');layers.splice(idx,1);idx=Math.max(0,idx-1)},false,layers.length===1)
-const mix=row();mix.append('Наложение');choose(mix,blends,l.blend||'source-over',v=>{mark('Наложение');l.blend=v;draw()})
+n=row();btn(n,l.hidden?'Показать':'Скрыть',()=>{mark();l.hidden=!l.hidden})
+for(let d of [1,-1])btn(n,d>0?'Выше':'Ниже',()=>{mark();layers.splice(idx,1);idx+=d;layers.splice(idx,0,l)},false,!layers[idx+d])
+btn(n,'Удалить',()=>{mark();layers.splice(idx,1);idx=Math.max(0,idx-1)},false,layers.length===1)
+const mix=row();mix.append('Наложение');choose(mix,blends,l.blend||'source-over',v=>{mark();l.blend=v;draw()})
 slider('Непрозрачность','opacity',0,100)
 }else if(mode===1){btn(n,'По центру',()=>{mark();l.x=c.width/2;l.y=c.height/2});slider('Размер, %','z',1,Math.max(400,Math.ceil(l.z)));slider('Поворот','angle',-180,180)}
-else if(mode===2){btn(n,'Стереть',()=>restore=false,!restore);btn(n,'Вернуть',()=>restore=true,restore);btn(n,'Сбросить',()=>{mark();l.strokes=[];l.maskFade=null;l.maskInverse=false;delete l.areaMask});slider('Кисть',null,3,100);advancedMask(l,row)}
+else if(mode===2){btn(n,'Стереть',()=>restore=false,!restore);btn(n,'Вернуть',()=>restore=true,restore);btn(n,'Сбросить',()=>{mark();l.strokes=[];l.maskFade=null;l.maskInverse=false});slider('Кисть',null,3,100);advancedMask(l,row)}
 }
 function move(e){if(!drag||drag.id!==e.pointerId)return
 let l=current(),a=-l.angle*Math.PI/180,k=100/l.z,x=(e.clientX-drag.left)*drag.f,y=(e.clientY-drag.top)*drag.f
 if(mode===1){l.x=drag.x+x;l.y=drag.y+y}
 else{let X=x-l.x,Y=y-l.y,p=l.strokes.at(-1).points;p.push([l.a.width/2+k*(X*Math.cos(a)-Y*Math.sin(a)),l.a.height/2+k*(X*Math.sin(a)+Y*Math.cos(a))]);if(p.length===1)p.push([p[0][0]+.01,p[0][1]])}
 draw()}
-c.onpointerdown=e=>{if(viewOnly||before)return
- if(mode===22){if(!cropDrag){c.setPointerCapture(e.pointerId);cropDrag={id:e.pointerId,p:point(e),rect:cropRect()}}return}
- if(mode===23&&pipette){pickNeutral(e);return}
- if(mode===24)return beginTool(e)
- if((mode>=5&&mode<=8)||(mode>=13&&mode<=17))return beginTool(e);if(mode!==2||drag||current().hidden)return
+c.onpointerdown=e=>{if(viewOnly)return;if((mode>=5&&mode<=8)||(mode>=13&&mode<=17))return beginTool(e);if(mode!==2||drag||current().hidden)return
 c.setPointerCapture(e.pointerId);mark();let l=current(),b=c.getBoundingClientRect(),f=c.width/b.width
 drag={id:e.pointerId,left:b.left,top:b.top,f,x:l.x-(e.clientX-b.left)*f,y:l.y-(e.clientY-b.top)*f}
 if(mode===2)l.strokes=[...l.strokes,{restore,size:brush*f*100/l.z,points:[]}]
@@ -1325,7 +945,7 @@ move(e)}
 const touches=new Map(),thumbs=new WeakMap()
 const stage=$('main')
 const groups=[
- ['Слои','▱',[0]],['Монтаж','✥',[1,5,7,18,19,21,22]],['Кисти','✎',[6,2,20]],['Цвет','◉',[3,4,9,10,11,12,23,24,25]],['Ретушь','✧',[8,13,14,15,16,17]]
+ ['Слои','▱',[0]],['Монтаж','✥',[1,5,7,18,19,21]],['Рисование','✎',[6,2,20]],['Цвет','◉',[3,4,9,10,11,12]],['Ретушь','✧',[8,13,14,15,16,17]]
 ]
 const viewport={zoom:1,x:0,y:0},hud=$('#hud'),viewButton=$('#view'),fitButton=$('#fit'),foldButton=$('#fold'),expandButton=$('#expand')
 let caption='',folded=false,expanded=false,viewOnly=false
@@ -1343,14 +963,13 @@ function resetView(){
 }
 function layout(){
  hud.hidden=false
- panel.classList.toggle("drawer",mode===0)
  document.body.classList.toggle('expanded',expanded)
  panel.hidden=folded||viewOnly||expanded
  foldButton.hidden=expanded||viewOnly
  foldButton.textContent=folded?'⌃':'⌄'
  foldButton.setAttribute('aria-label',folded?'Развернуть настройки':'Свернуть настройки')
  expandButton.textContent=expanded?'↙':'⛶'
- expandButton.setAttribute('aria-label',expanded?'Вернуть панели':'Фокус — на весь экран')
+ expandButton.setAttribute('aria-label',expanded?'Вернуть панели':'На весь экран')
  viewButton.classList.toggle('on',viewOnly)
  viewButton.textContent=viewOnly?'Холст ✓':'Холст'
  viewButton.setAttribute('aria-pressed',String(viewOnly))
@@ -1421,26 +1040,22 @@ function measure(){
  const [a,b=a]=touches.values(),dx=b.x-a.x,dy=b.y-a.y
  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(dx,dy),r:Math.atan2(dy,dx)}
 }
-function anchor(){base={p:measure(),layer:{...current()},viewport:{...viewport},others:linked&&current().folder?layers.filter(a=>a!==current()&&a.folder===current().folder).map(a=>[a,{...a}]):[]}}
+function anchor(){base={p:measure(),layer:{...current()},viewport:{...viewport}}}
 function transform(){
  if(viewOnly)return moveView()
  if(touches.size===1&&mode!==1)return
- if(!changed){mark(base.others.length?'Монтаж папки':'Движение слоя');changed=true}
+ if(!changed){mark();changed=true}
  const {p,layer:l}=base,q=measure(),k=p.d?q.d/p.d:1,r=p.d?q.r-p.r:0
  const z=Math.max(1,Math.min(Math.max(1600,l.z),l.z*k)),s=z/l.z
  const x=l.x-p.x,y=l.y-p.y
  Object.assign(current(),{x:q.x+s*(x*Math.cos(r)-y*Math.sin(r)),y:q.y+s*(x*Math.sin(r)+y*Math.cos(r)),z,angle:((l.angle+r*180/Math.PI+900)%360)-180})
- for(const [item,start] of base.others){
- const dx=start.x-p.x,dy=start.y-p.y
- Object.assign(item,{x:q.x+s*(dx*Math.cos(r)-dy*Math.sin(r)),y:q.y+s*(dx*Math.sin(r)+dy*Math.cos(r)),z:start.z*s,angle:((start.angle+r*180/Math.PI+900)%360)-180})
- }
  $('#info').textContent='Слой '+current().id+' · '+Math.round(z)+'% · '+Math.round(current().angle)+'°'
  if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()})
 }
 
-c.onpointermove=e=>cropDrag?dragCrop(e):stroke?advance(e):move(e)
-c.onlostpointercapture=c.onpointercancel=c.onpointerup=e=>{if(cropDrag?.id===e.pointerId)cropDrag=null;endTool(e);if(drag?.id===e.pointerId){drag=null;quiet(false)}}
-function allowed(){return !before&&layers.length&&(viewOnly||(![22,23,24].includes(mode)&&((mode<5||(mode>=9&&mode<=12)||mode>=18)&&mode!==2&&!current().hidden)))}
+c.onpointermove=e=>stroke?advance(e):move(e)
+c.onlostpointercapture=c.onpointercancel=c.onpointerup=e=>{endTool(e);if(drag?.id===e.pointerId){drag=null;quiet(false)}}
+function allowed(){return layers.length&&(viewOnly||((mode<5||(mode>=9&&mode<=12)||mode>=18)&&mode!==2&&!current().hidden))}
 function finishGesture(){
  quiet(false)
  touches.clear()
@@ -1477,507 +1092,71 @@ stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=e=>{
  if(touches.size)anchor();else finishGesture()
 }
 window.addEventListener('blur',()=>{drag=null;finishGesture()})
-const importSize=$('#importSize'),quality=$('#quality'),exportSize=$('#exportSize')
-let limit=2048
-try{if(localStorage.getItem('lumen-resolution')==='4096')limit=4096}catch{}
-importSize.value=String(limit)
-importSize.onchange=()=>{
- limit=+importSize.value
- try{localStorage.setItem('lumen-resolution',String(limit))}catch{}
-}
-function fitSize(w,h,max){
- const k=Math.min(1,max/Math.max(w,h))
- return [Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k))]
-}
-function outputLabel(){
- const [w,h]=fitSize(c.width,c.height,+exportSize.value||4096)
- $('#outputSize').textContent=w+' × '+h+' px'
- $('#percent').textContent=quality.value+'%'
-}
-quality.oninput=exportSize.onchange=()=>{$('#link').textContent='';outputLabel()}
-function showExport(){
- stopBefore()
- if(nextDraw)draw()
- $('#link').textContent='';outputLabel();box.showModal()
-}
-async function save(ext){
- const link=$('#link'),[w,h]=fitSize(c.width,c.height,+exportSize.value||4096)
- let a=c
- link.textContent='Подготовка…'
- try{
- if(ext==='jpeg'||w!==c.width||h!==c.height){
- a=surface(w,h);const b=a.getContext('2d')
- if(ext==='jpeg'){b.fillStyle='white';b.fillRect(0,0,w,h)}
- b.imageSmoothingQuality='high';b.drawImage(c,0,0,w,h)
- }
- const blob=await new Promise(ok=>a.toBlob(ok,'image/'+ext,+quality.value/100))
- if(!blob||blob.type!=='image/'+ext)throw Error()
- const f=new File([blob],'Lumen-'+w+'x'+h+'.'+ext,{type:blob.type})
- if(url)URL.revokeObjectURL(url)
- url=URL.createObjectURL(blob)
- const direct=document.createElement('a');direct.download=f.name;direct.href=url
- direct.textContent='Скачать '+f.name+' · '+(blob.size/1048576).toFixed(2)+' МБ'
- link.textContent='';link.append(direct)
- if(navigator.canShare?.({files:[f]})){
- const share=()=>navigator.share({files:[f]}).catch(()=>{})
- const button=document.createElement('button');button.textContent='Поделиться';button.onclick=share;link.append(button)
- await share()
- }else direct.click()
- }catch{link.textContent=ext==='webp'?'Браузер не смог сохранить WebP. Выберите PNG или JPEG.':'Ошибка экспорта. Попробуйте меньший размер.'}
- finally{if(a!==c)a.width=0}
-}
-let before=false
-const compare=$('#compare')
-function stopBefore(){
- if(!before)return
- before=false;compare.classList.remove('on');guides();draw()
-}
-compare.onpointerdown=e=>{
- if(stroke||drag||touches.size)return
- e.preventDefault();compare.setPointerCapture(e.pointerId);before=true;compare.classList.add('on');guide.hidden=true;draw()
-}
-compare.onlostpointercapture=compare.onpointercancel=compare.onpointerup=stopBefore
-window.addEventListener('blur',stopBefore)
-function reduceNoise(d,w,h,level){
- const ring=new Uint8ClampedArray(w*12)
- for(let y=0;y<h;y++){
- const line=w*4
- ring.set(d.subarray(y*line,(y+1)*line),(y%3)*line)
- if(y<2)continue
- for(let x=1;x<w-1;x++){
- const j=((y-1)*w+x)*4
- if(!d[j+3])continue
- let r=0,g=0,b=0,n=0
- for(let row=0;row<3;row++)for(let a=-1;a<=1;a++){
- const k=(row*w+x+a)*4
- if(!ring[k+3])continue
- const dist=Math.abs(ring[k]-d[j])+Math.abs(ring[k+1]-d[j+1])+Math.abs(ring[k+2]-d[j+2])
- const weight=Math.max(0,1-dist/(30+level))
- n+=weight;r+=ring[k]*weight;g+=ring[k+1]*weight;b+=ring[k+2]*weight
- }
- if(n){d[j]+=(r/n-d[j])*level/100;d[j+1]+=(g/n-d[j+1])*level/100;d[j+2]+=(b/n-d[j+2])*level/100}
- }
- }
-}
-function histData(d){
- const bins=Array.from({length:4},()=>new Uint32Array(256))
- for(let i=0;i<d.length;i+=4)if(d[i+3]){
- bins[0][Math.round(.299*d[i]+.587*d[i+1]+.114*d[i+2])]++
- for(let k=0;k<3;k++)bins[k+1][d[i+k]]++
- }
- return bins
-}
-let histogramChannel=0,pipette=false,brushEV=45,brushSat=0,brushWarm=0
-function histogram(){
- const graph=$('#histogram')
- if(mode!==25||!graph)return
- const [w,h]=fitSize(c.width,c.height,512),sample=surface(w,h),b=sample.getContext('2d')
- b.drawImage(c,0,0,w,h)
- const bins=histData(b.getImageData(0,0,w,h).data)[histogramChannel],peak=Math.max(1,...bins)
- sample.width=0
- const path=Array.from(bins,(v,i)=>i+','+(100-98*Math.sqrt(v/peak))).join(' ')
- const color=['#ddf2e4','#ff797c','#81df99','#8fbaff'][histogramChannel]
- graph.innerHTML='<svg width="100%" height="100%" viewBox="0 0 256 100" preserveAspectRatio="none"><polygon points="0,100 '+path+' 256,100" fill="'+color+'"/></svg>'
-}
-function whiteGains(r,g,b){
- const mean=(r+g+b)/3
- return [r,g,b].map(v=>Math.max(.35,Math.min(3,mean/Math.max(1,v))))
-}
-function pickNeutral(e){
- const l=current(),p=localPoint(point(e)),x=Math.floor(p.x),y=Math.floor(p.y)
- if(x<0||y<0||x>=l.a.width||y>=l.a.height||l.hidden)return
- const [r,g,b,a]=l.a.getContext('2d').getImageData(x,y,1,1).data
- if(!a||Math.min(r,g,b)<6)return alert('Выберите светлый серый участок без прозрачности.')
- mark('Пипетка баланса белого');l.wb=whiteGains(r,g,b);l.temp=l.tint=0;pipette=false;ui();draw()
-}
-function brushColor(d,i,amount,ev,sat,warm){
- const y=.299*d[i]+.587*d[i+1]+.114*d[i+2],gain=2**(ev/100)
- for(let k=0;k<3;k++){
- const v=d[i+k],result=(y+(v-y)*(1+sat/100))*gain+(1-k)*warm*.5
- d[i+k]=v+(result-v)*amount
- }
-}
-function localDab(s,p){
- const r=s.radius,w0=s.original.width,h0=s.original.height
- const x=Math.max(0,Math.floor(p.x-r)),y=Math.max(0,Math.floor(p.y-r))
- const w=Math.min(w0-x,Math.ceil(p.x+r)-x),h=Math.min(h0-y,Math.ceil(p.y+r)-y)
- if(w<=0||h<=0)return
- const image=s.ctx.getImageData(x,y,w,h),base=s.original.getContext('2d').getImageData(x,y,w,h).data
- for(let v=0,j=0;v<h;v++)for(let u=0;u<w;u++,j+=4){
- const i=(v+y)*w0+x+u
- const amount=Math.round(255*Math.min(1,Math.max(0,1-((u+x-p.x)**2+(v+y-p.y)**2)/(r*r))*1.6)*(s.boundary?s.boundary[i]/255:1))
- if(amount<=s.coverage[i])continue
- s.coverage[i]=amount
- brushColor(base,j,amount/255,brushEV,brushSat,brushWarm)
- image.data[j]=base[j];image.data[j+1]=base[j+1];image.data[j+2]=base[j+2]
- }
- s.ctx.putImageData(image,x,y)
-}
-const ratios={'free':'Свободно','1:1':'1:1','4:3':'4:3','3:4':'3:4','16:9':'16:9','9:16':'9:16','3:2':'3:2','2:3':'2:3'}
-let cropRatio='free',cropW=100,cropH=100,cropX=.5,cropY=.5,cropDrag=null
-function resetCrop(){cropRatio='free';cropW=cropH=100;cropX=cropY=.5;cropDrag=null}
-function cropRect(){
- let w=c.width,h=c.height
- if(cropRatio!=='free'){
- const [x,y]=cropRatio.split(':').map(Number)
- const unit=Math.floor(Math.min(w/x,h/y)*cropW/100)
- w=Math.min(c.width,Math.max(1,unit)*x);h=Math.min(c.height,Math.max(1,unit)*y)
- }else{w=Math.max(1,Math.round(w*cropW/100));h=Math.max(1,Math.round(h*cropH/100))}
- return {x:Math.round((c.width-w)*cropX),y:Math.round((c.height-h)*cropY),w,h}
-}
-function cropGuide(){
- const r=cropRect(),k=c.width/Math.max(1,c.getBoundingClientRect().width)
- pen.save();pen.fillStyle='#0009';pen.fillRect(0,0,c.width,c.height);pen.clearRect(r.x,r.y,r.w,r.h)
- pen.strokeStyle='#ebffcf';pen.lineWidth=1.5*k;pen.strokeRect(r.x,r.y,r.w,r.h)
- pen.strokeStyle='#ffffff75';pen.lineWidth=k*.65;pen.beginPath()
- for(const f of [1/3,2/3]){
- pen.moveTo(r.x+r.w*f,r.y);pen.lineTo(r.x+r.w*f,r.y+r.h)
- pen.moveTo(r.x,r.y+r.h*f);pen.lineTo(r.x+r.w,r.y+r.h*f)
- }
- pen.stroke();pen.restore()
- $('#info').textContent=r.w+' × '+r.h+' · перетащите рамку'
-}
-function cropBits(bits,r,width){
- if(!bits)return null
- const out=new Uint8Array(r.w*r.h)
- for(let i=0;i<r.h;i++){const j=(r.y+i)*width+r.x;out.set(bits.subarray(j,j+r.w),i*r.w)}
- return out
-}
-function applyCrop(){
- const r=cropRect()
- if(r.w===c.width&&r.h===c.height)return
- mark('Кадрирование')
- area=cropBits(area,r,c.width);slots=slots.map(s=>({...s,bits:cropBits(s.bits,r,c.width)}))
- if(area&&!area.some(v=>v)){area=null;locked=false}
- for(const l of layers){l.x-=r.x;l.y-=r.y}
- c.width=r.w;c.height=r.h;resetCrop();resetView();resetTemp();mode=1
-}
-function dragCrop(e){
- if(!cropDrag||e.pointerId!==cropDrag.id)return
- const r=cropDrag.rect,p=point(e)
- const clamp=v=>Math.max(0,Math.min(1,v))
- if(c.width>r.w)cropX=clamp((r.x+p.x-cropDrag.p.x)/(c.width-r.w))
- if(c.height>r.h)cropY=clamp((r.y+p.y-cropDrag.p.y)/(c.height-r.h))
- guides()
-}
-function proUI(n,row,l,slider){
- const hint=s=>$('#info').textContent=s
- const param=(name,value,min,max,change)=>{
- const p=row(),v=document.createElement('input'),o=document.createElement('span')
- p.className='adjust';v.type='range';v.min=min;v.max=max;v.value=value;v.setAttribute('aria-label',name)
- o.textContent=value;p.append(name,v,o);v.oninput=()=>{o.textContent=v.value;change(+v.value)}
- }
- if(mode===22){
- choose(n,ratios,cropRatio,v=>{resetCrop();cropRatio=v;ui()})
- btn(n,'Сброс',resetCrop);btn(n,'Обрезать',applyCrop,true)
- param(cropRatio==='free'?'Ширина %':'Размер %',cropW,5,100,v=>{cropW=v;guides()})
- if(cropRatio==='free')param('Высота %',cropH,5,100,v=>{cropH=v;guides()})
- }else if(mode===23){
- hint(pipette?'Коснитесь нейтрального участка слоя':'Баланс белого · слой №'+l.id)
- btn(n,'Пипетка',()=>pipette=!pipette,pipette)
- btn(n,'Сброс',()=>{mark('Баланс белого');l.wb=null;l.temp=l.tint=0;pipette=false})
- rangeControl(row,'Теплота',l.temp||0,-100,100,v=>l.temp=v)
- rangeControl(row,'Тон',l.tint||0,-100,100,v=>l.tint=v)
- }else if(mode===24){
- hint(area?'Кисть действует внутри выделения':'Проведите кистью по слою №'+l.id)
- n.remove();slider('Кисть',null,2,125)
- param('Свет ×100',brushEV,-150,150,v=>brushEV=v)
- param('Насыщенность',brushSat,-100,100,v=>brushSat=v)
- param('Теплота',brushWarm,-100,100,v=>brushWarm=v)
- }else{
- hint('Тени слева · света справа · весь холст')
- choose(n,['Яркость','Красный','Зелёный','Синий'],String(histogramChannel),v=>{histogramChannel=+v;histogram()})
- const graph=document.createElement('div');graph.id='histogram';panel.append(graph);histogram()
- }
-}
+async function save(ext){let a=document.createElement('canvas');a.width=c.width;a.height=c.height;let ctx=a.getContext('2d');if(ext==='jpeg'){ctx.fillStyle='white';ctx.fillRect(0,0,a.width,a.height)}ctx.drawImage(c,0,0)
+let blob=await new Promise(resolve=>a.toBlob(resolve,'image/'+ext,.94));if(!blob)return alert('Ошибка экспорта')
+let f=new File([blob],'Lumen.'+ext,{type:blob.type}),link=$('#link');if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);link.innerHTML='<a download="'+f.name+'" href="'+url+'">Скачать '+f.name+'</a>'
+if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}}else link.firstChild.click()}
+
 const settingsDialog=$('#settings'),statusText=$('#saved'),blobs=new WeakMap()
 let db,timer,rev=0,written=0,loading=true,saving=Promise.resolve()
 function status(s){statusText.hidden=false;statusText.textContent=s}
 function request(req){return new Promise((ok,bad)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>bad(req.error)})}
-const libraryDialog=$('#projects'),cards=$('#cards'),transfer=$('#transfer')
-let projectId='',projectName='',busy=false,downloadLink=''
-const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
-const cleanName=name=>String(name||'').trim().slice(0,60)||'Без названия'
-function readKey(k){return request(db.transaction('draft').objectStore('draft').get(k))}
-function writeEntries(entries){
+function commit(data){
  return new Promise((ok,bad)=>{
  const tx=db.transaction('draft','readwrite'),store=tx.objectStore('draft')
  tx.oncomplete=ok;tx.onabort=()=>bad(tx.error)
- try{for(const [k,v] of entries)if(v===null)store.delete(k);else store.put(v,k)}
- catch(e){tx.abort();bad(e)}
+ if(data)store.put(data,'current');else store.delete('current')
  })
 }
-function infoFor(data){
- const {id,name,width,height,thumb,updated}=data
- return {id,name,width,height,thumb,updated,count:data.layers.length}
-}
-function commit(data,active=true){
- const items=[['work:'+data.id,data],['meta:'+data.id,infoFor(data)]]
- if(active)items.push(['current',{active:data.id}])
- return writeEntries(items)
-}
-function miniature(){
- const scale=Math.min(1,240/Math.max(c.width,c.height)),a=surface(c.width*scale,c.height*scale)
- a.getContext('2d').drawImage(c,0,0,a.width,a.height)
- return a.toDataURL('image/png')
-}
 function scheduleSave(){
- if(stroke||loading||!layers.length)return
- if(!projectId){projectId=uid();projectName='Проект '+new Date().toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
- if(!db){status('Без автосохранения · скачайте .lumen');return}
+ if(stroke)return
+ if(loading||!layers.length||!db)return
  rev++;clearTimeout(timer);status('Сохраняем…');timer=setTimeout(flush,450)
 }
-async function snapshot(){
- if(before)stopBefore()
- const data={id:projectId,name:projectName,updated:Date.now(),thumb:miniature(),selectionState:selectionMemory(),width:c.width,height:c.height,idx,seq,layers:[]}
- for(const {a,...rest} of layers){
- if(!blobs.has(a))blobs.set(a,new Promise((ok,bad)=>a.toBlob(v=>v?ok(v):bad(Error('PNG')),'image/png')))
- try{data.layers.push({...rest,blob:await blobs.get(a)})}catch(e){blobs.delete(a);throw e}
- }
- return data
-}
 function flush(){
- if(before)stopBefore()
  clearTimeout(timer)
  if(stroke||!db||!layers.length||written===rev)return saving
  const n=rev
  saving=saving.then(async()=>{
  if(n!==rev||written===n||stroke)return
- const data=await snapshot()
- if(n!==rev||stroke)return
+ const data={width:c.width,height:c.height,idx,seq,layers:[]}
+ for(const {a,...rest} of layers){
+ if(!blobs.has(a))blobs.set(a,new Promise((ok,bad)=>a.toBlob(v=>v?ok(v):bad(Error('PNG')))))
+ data.layers.push({...rest,blob:await blobs.get(a)})
+ }
+ if(n!==rev)return
  await commit(data);written=n
- if(n===rev)status('✓ '+projectName+' · сохранено')
- }).catch(()=>status('Не удалось сохранить · скачайте .lumen'))
+ if(n===rev)status('✓ Черновик сохранён на устройстве')
+ }).catch(()=>status('Сохранение не удалось · экспортируйте фото'))
  return saving
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
-async function restoreLayers(data){
- const restored=[]
- for(const {blob,...l} of data.layers){
- const src=URL.createObjectURL(blob),im=new Image()
- try{im.src=src;await im.decode()
- if(!im.width||!im.height||im.width>4096||im.height>4096)throw Error('Размер слоя не поддерживается')
- const a=surface(im.width,im.height)
- a.getContext('2d').drawImage(im,0,0);blobs.set(a,Promise.resolve(blob));restored.push({...l,a})
- }finally{URL.revokeObjectURL(src)}
- }
- return restored
-}
-function displayProject(data,restored){
- clearTimeout(timer);rev=written=0
- resetCrop();pipette=false;projectId=data.id;projectName=data.name;restoreMemory(data.selectionState)
- layers=restored;idx=data.idx;seq=data.seq
- c.width=data.width;c.height=data.height;c.hidden=bar.hidden=false;$('#start').hidden=true;$('#out').disabled=false
- mode=0;past=[];future=[];historyTitle='Начало сеанса';selection=[];clip=null;source=null;selecting=true;region=regionOwner=null;lastGrade=null;caption='';folderFilter='';linked=false;folded=expanded=viewOnly=false
- touches.clear();drag=stroke=null;resetView();buttons();ui();draw()
-}
 async function init(){
  file.disabled=true
  try{
  const open=indexedDB.open('lumen-local',1)
  open.onupgradeneeded=()=>open.result.createObjectStore('draft')
  db=await request(open)
- const latest=await readKey('current')
- if(!latest)return
- const legacy=!!latest.layers
- const data=legacy?{...latest,id:uid(),name:'Черновик 0.6',updated:Date.now()}:await readKey('work:'+latest.active)
+ const data=await request(db.transaction('draft').objectStore('draft').get('current'))
  if(!data)return
- const restored=await restoreLayers(data)
- displayProject(data,restored)
- if(legacy){data.thumb=miniature();await commit(data)}
- status('✓ '+projectName+' · восстановлено')
- }catch{db=null;status('Автосохранение недоступно · экспортируйте проект')}
+ const restored=[]
+ for(const {blob,...l} of data.layers){
+ const src=URL.createObjectURL(blob),im=new Image()
+ try{im.src=src;await im.decode()
+ const a=document.createElement('canvas');a.width=im.width;a.height=im.height
+ a.getContext('2d').drawImage(im,0,0);blobs.set(a,Promise.resolve(blob));restored.push({...l,a})
+ }finally{URL.revokeObjectURL(src)}
+ }
+ c.width=data.width;c.height=data.height;layers=restored;idx=data.idx;seq=data.seq
+ c.hidden=bar.hidden=false;$('#start').hidden=true;$('#out').disabled=false
+ ui();draw();status('✓ Черновик восстановлен')
+ }catch{db=null;status('Автосохранение недоступно · экспортируйте фото')}
  finally{loading=false;file.disabled=false}
 }
-async function ensureSaved(){
- if(!layers.length)return
- if(nextDraw)draw()
- await flush()
- if(!db||written!==rev||stroke)throw Error('Сначала сохраните работу в файл .lumen. Для галереи необходимо свободное место в браузере.')
-}
-function control(parent,label,fn,active=false){
- const b=document.createElement('button');b.type='button';b.textContent=label
- if(active)b.className='on'
- b.onclick=()=>runTask(fn);parent.append(b);return b
-}
-async function runTask(fn){
- if(busy||loading)return
- busy=true
- try{await fn()}catch(e){alert(e.message||'Не удалось выполнить действие')}finally{busy=false}
-}
-function hideLibrary(){
- if(libraryDialog.open)libraryDialog.close()
- if(settingsDialog.open)settingsDialog.close()
-}
-async function openProject(data){
- await ensureSaved()
- const fresh=await restoreLayers(data)
- await writeEntries([['current',{active:data.id}]])
- hideLibrary();displayProject(data,fresh)
-}
-function makeCard(m){
- const card=document.createElement('article');card.className='workCard'
- const img=new Image();img.src=m.thumb;img.alt=''
- const title=document.createElement('strong');title.textContent=m.name
- const desc=document.createElement('small');desc.textContent=m.width+' × '+m.height+' · слоёв '+m.count+' · '+new Date(m.updated).toLocaleDateString('ru-RU')
- const details=document.createElement('div');details.append(title,desc)
- card.append(img,details)
- const actions=document.createElement('div');actions.className='actions';card.append(actions)
- const read=()=>readKey('work:'+m.id)
- control(actions,m.id===projectId?'Продолжить':'Открыть',async()=>{if(m.id===projectId)hideLibrary();else await openProject(await read())},m.id===projectId)
- control(actions,'Имя',async()=>{
- const name=prompt('Название проекта',m.name);if(!name?.trim())return
- const data=await read();data.name=cleanName(name);data.updated=Date.now()
- await commit(data,false)
- if(data.id===projectId){projectName=data.name;status('✓ '+projectName+' · сохранено')}
- await showProjects()
- })
- control(actions,'Копия',async()=>{
- const data=await read();await commit({...data,id:uid(),name:cleanName('Копия · '+data.name),updated:Date.now()},false);await showProjects()
- })
- control(actions,'Удалить',async()=>{
- if(m.id===projectId)return alert('Сначала откройте другую работу или создайте новый холст.')
- if(!confirm('Удалить проект «'+m.name+'» с устройства? Это нельзя отменить.'))return
- await writeEntries([['work:'+m.id,null],['meta:'+m.id,null]]);await showProjects()
- })
- cards.append(card)
-}
-async function showProjects(){
- if(!libraryDialog.open)libraryDialog.showModal()
- cards.textContent='Загружаем…'
- try{await ensureSaved()}catch(e){cards.textContent=e.message;return}
- if(!db){cards.textContent='Хранилище недоступно';return}
- const items=await request(db.transaction('draft').objectStore('draft').getAll(IDBKeyRange.bound('meta:','meta:~')))
- cards.textContent=items.length?'':'Здесь появятся сохранённые работы'
- items.sort((a,b)=>b.updated-a.updated).forEach(makeCard)
-}
-function canvasData(width,height,name){
- return {id:uid(),name:cleanName(name),width,height,idx:0,seq:1,updated:Date.now()}
-}
-function blankLayer(a){
- return {id:1,a,x:a.width/2,y:a.height/2,z:100,angle:0,opacity:100,light:0,contrast:0,sat:0,temp:0,hue:0,strokes:[]}
-}
-$('#createCanvas').onclick=()=>runTask(async()=>{
- const w=Number($('#workWidth').value),h=Number($('#workHeight').value)
- if(![w,h].every(n=>Number.isInteger(n)&&n>0&&n<=4096))throw Error('Укажите целые размеры от 1 до 4096 пикселей.')
- await ensureSaved()
- const a=surface(w,h)
- if($('#whiteCanvas').checked){const b=a.getContext('2d');b.fillStyle='white';b.fillRect(0,0,w,h)}
- hideLibrary();displayProject(canvasData(w,h,$('#workName').value),[blankLayer(a)])
-})
-$('#newPhoto').onchange=async e=>{
- const photo=e.target.files[0];e.target.value=''
- if(!photo)return
- await runTask(async()=>{
- await ensureSaved()
- const im=new Image(),src=URL.createObjectURL(photo)
- try{im.src=src;await im.decode()
- const scale=Math.min(1,limit/Math.max(im.width,im.height)),a=surface(Math.round(im.width*scale),Math.round(im.height*scale))
- a.getContext('2d').drawImage(im,0,0,a.width,a.height)
- hideLibrary();displayProject(canvasData(a.width,a.height,photo.name.replace(/\.[^.]+$/,'')),[blankLayer(a)])
- }finally{URL.revokeObjectURL(src)}
- })
-}
-$('#fresh').onclick=$('#startProjects').onclick=()=>runTask(showProjects)
-
-function bundle(data){
- const chunks=[],meta={format:'Lumen',version:1,name:data.name,width:data.width,height:data.height,idx:data.idx,seq:data.seq,layers:[]}
- for(const {blob,...props} of data.layers){meta.layers.push({...props,bytes:blob.size});chunks.push(blob)}
- packMasks(data,meta,chunks)
- const header=new TextEncoder().encode(JSON.stringify(meta)),len=new DataView(new ArrayBuffer(4))
- len.setUint32(0,header.length)
- return new Blob(['LUMEN07\n',len.buffer,header,...chunks],{type:'application/octet-stream'})
-}
-async function unpack(f){
- const invalid=()=>{throw Error('Повреждённый или неподдерживаемый файл .lumen')}
- if(f.size<12||f.size>300*1024*1024||await f.slice(0,8).text()!=='LUMEN07\n')invalid()
- const n=new DataView(await f.slice(8,12).arrayBuffer()).getUint32(0)
- if(!n||n>16*1024*1024||n+12>f.size)invalid()
- let data
- try{data=JSON.parse(await f.slice(12,12+n).text())}catch{invalid()}
- if(data?.format!=='Lumen'||![1,2].includes(data.version)||!Array.isArray(data.layers)||!data.layers.length||data.layers.length>100)invalid()
- if(![data.width,data.height].every(v=>Number.isInteger(v)&&v>0&&v<=4096)||!Number.isInteger(data.idx)||!data.layers[data.idx])invalid()
- let off=12+n,pixels=0
- const ids=new Set()
- for(const l of data.layers){
- if(!l||!Number.isSafeInteger(l.bytes)||l.bytes<24||off+l.bytes>f.size)invalid()
- if(!Number.isSafeInteger(l.id)||l.id<1||l.id>1e8||ids.has(l.id))invalid()
- ids.add(l.id)
- if(!['x','y','z','opacity','angle','light','contrast','sat','temp','hue'].every(k=>Number.isFinite(l[k])&&Math.abs(l[k])<1e8)||l.z<=0)invalid()
- if(l.folder!=null&&typeof l.folder!=='string'||l.blend&&!Object.prototype.hasOwnProperty.call(blends,l.blend))invalid()
- if(!Array.isArray(l.strokes)||l.strokes.some(s=>!s||!Number.isFinite(s.size)||!Array.isArray(s.points)||s.points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite))))invalid()
- if(l.wb!=null&&(!Array.isArray(l.wb)||l.wb.length!==3||!l.wb.every(Number.isFinite)))invalid()
- if(l.outline!=null&&(!Number.isInteger(l.outline)||l.outline<0||l.outline>24))invalid()
- for(const prop of ['curves','hsl'])if(l[prop]!=null){
- if(typeof l[prop]!=='object'||Object.values(l[prop]).some(a=>!Array.isArray(a)||a.length!==(prop==='curves'?5:3)||!a.every(Number.isFinite)))invalid()
- }
- const png=f.slice(off,off+l.bytes,'image/png'),header=new DataView(await png.slice(0,24).arrayBuffer())
- const w=header.getUint32(16),h=header.getUint32(20)
- if(header.getUint32(0)!==0x89504e47||header.getUint32(4)!==0x0d0a1a0a||!w||!h||w>4096||h>4096)invalid()
- pixels+=w*h;if(pixels>64000000)throw Error('Проект слишком велик для импорта на телефоне.')
- off+=l.bytes;delete l.bytes;delete l.a;l.blob=png
- }
- if(data.version===1&&off!==f.size)invalid()
- const selectionState=await unpackMasks(data,f,off,invalid)
- return {selectionState,id:uid(),name:cleanName(data.name),width:data.width,height:data.height,idx:data.idx,seq:Math.max(...ids),layers:data.layers,updated:Date.now()}
-}
-$('#saveWork').onclick=()=>runTask(async()=>{
- if(!layers.length)return alert('Сначала откройте фото или создайте холст.')
- if(nextDraw)draw()
- const blob=bundle(await snapshot())
- await unpack(blob)
- if(downloadLink)URL.revokeObjectURL(downloadLink)
- const link=$('#workLink')
- link.href=downloadLink=URL.createObjectURL(blob)
- link.download=projectName.replace(/[^а-яёa-z0-9 _.-]/gi,'_')+'.lumen'
- link.textContent='Скачать '+link.download;link.hidden=false;link.click()
-})
-transfer.onchange=e=>{
- const f=transfer.files[0];transfer.value=''
- if(!f)return
- runTask(async()=>{
- await ensureSaved()
- const data=await unpack(f),restored=await restoreLayers(data)
- hideLibrary();displayProject(data,restored);await flush()
- })
-}
-function goHistory(pos){
- const all=[...past,state(),...future.slice().reverse()]
- const target=all[pos]
- past=all.slice(0,pos);future=all.slice(pos+1).reverse()
- load(target)
-}
-$('#timeTravel').onclick=()=>{
- if(!layers.length)return alert('Откройте проект')
- const list=$('#timeline');list.innerHTML=''
- const entries=[...past,state(),...future.slice().reverse()]
- for(let i=entries.length-1;i>=0;i--){
- const s=entries[i]
- control(list,(i===past.length?'✓ ':'')+i+' · '+s[2]+' · №'+s[1][s[0]].id,()=>{$('#historyBox').close();settingsDialog.close();goHistory(i)},i===past.length)
- }
- $('#historyBox').showModal()
-}
-let folderFilter='',linked=false,historyTitle='Начало сеанса'
-function groupPanel(row,l){
- const names=[...new Set(layers.map(v=>v.folder).filter(Boolean))]
- if(!names.includes(folderFilter)||folderFilter!==l.folder)folderFilter=''
- const p=row()
- choose(p,['Все слои',...names],String(names.indexOf(folderFilter)+1),v=>{
- folderFilter=names[+v-1]||''
- if(folderFilter)idx=layers.findIndex(a=>a.folder===folderFilter)
- ui();draw()
- })
- btn(p,l.folder?'Папка · '+l.folder:'＋ Папка',()=>{
- const name=prompt('Папка слоя №'+l.id+'. Введите существующее имя для объединения. Пустое поле — убрать из папки.',l.folder||'')
- if(name===null)return
- mark('Папка слоя');l.folder=name.trim().slice(0,32);folderFilter=''
- })
- if(l.folder){
- const group=layers.filter(a=>a.folder===l.folder),visible=group.some(a=>!a.hidden)
- const q=row()
- btn(q,visible?'Скрыть папку':'Показать папку',()=>{mark('Видимость папки');group.forEach(a=>a.hidden=visible)})
- btn(q,'Связать жесты',()=>linked=!linked,linked)
- }
+$('#fresh').onclick=async()=>{
+ if(loading||!confirm('Удалить текущий черновик и начать заново? Сначала экспортируйте нужное фото.'))return
+ clearTimeout(timer);rev++;await saving
+ try{if(db)await commit(null);location.reload()}catch{alert('Не удалось удалить черновик')}
 }
 init()
 const versionLabel=$('#version'),check=$('#check'),offline=$('#offline')
@@ -1986,7 +1165,7 @@ function offer(){
  if(!reg.waiting)return
  versionLabel.textContent='Новая версия готова. Сохраните результат перед перезапуском.'
  check.textContent='Обновить и перезапустить'
- $('#project').textContent='0.9 ↑'
+ $('#project').textContent='0.6 ↑'
 }
 function watch(){
  const worker=reg.installing
@@ -2005,7 +1184,7 @@ check.onclick=async()=>{
  }
  try{
  versionLabel.textContent='Проверяем…';await reg.update()
- versionLabel.textContent=reg.installing?'Загружаем обновление…':'Установлена актуальная версия 0.9'
+ versionLabel.textContent=reg.installing?'Загружаем обновление…':'Установлена актуальная версия 0.6'
  offer()
  }catch{versionLabel.textContent='Проверка не удалась. Проверьте интернет.'}
 }
