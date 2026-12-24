@@ -213,3 +213,7 @@ dialog:has(#batch){max-height:92dvh;overflow:auto}
 .lookGallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:5px;margin:6px 0}
 .lookGallery button{display:grid;gap:4px;justify-items:center;padding:4px;font-size:12px;min-width:0}
 .lookGallery canvas{position:static;width:100%;height:auto;max-height:76px;object-fit:cover;border-radius:8px;pointer-events:none;transform:none}
+
+.smartGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0}
+.smartGrid button{font-size:13px;min-height:39px;padding:5px 2px;white-space:normal}
+@media(min-width:650px){.smartGrid{grid-template-columns:repeat(4,1fr)}}

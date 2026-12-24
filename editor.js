@@ -52,7 +52,7 @@ if(mode!==0&&(l.protectedLayer||l.adjustment&&![3,4,9,10,11,12,25].includes(mode
  btn(n,'К слоям',()=>mode=0)
  return
 }
-if(!l.adjustment&&mode===3)matchUI(n,row,l)
+if(!l.adjustment&&mode===3){smartPanel(n,l);matchUI(n,row,l)}
 if(!l.adjustment&&mode===11){n.remove();opticsUI(row,l)}
 toolsUI(n,row,slider,l)
 if(mode>=18){region=regionOwner=null;regionMode=-1}
