@@ -190,3 +190,16 @@ body{overflow-x:clip}section.drawer{max-width:calc(100% - 10px)}@keyframes slide
 #quickGrid b{grid-column:1/-1;text-align:left;color:var(--a);font-size:13px;margin:7px 0 1px}
 #quickGrid button{min-height:41px}
 @media(max-height:520px){#quickBox{max-height:96dvh;padding:7px}#quickBox[open]{gap:4px}#quickHelp{display:none}}
+
+#studioPrefs{margin:10px 0;text-align:left}
+#studioPrefs summary{padding:12px;background:#342a46;border-radius:14px;cursor:pointer}
+#studioPrefs label{display:flex;align-items:center;justify-content:space-between;margin:9px 0;font-size:13px}
+#studioPrefs select{max-width:56%;min-height:38px}
+body[data-side=left] section.drawer{left:0;right:auto}
+body[data-size=small] section:not(.drawer){max-height:25dvh}
+body[data-size=large] section:not(.drawer){max-height:46dvh}
+.studioStrip{display:flex;align-items:center;gap:4px;margin-bottom:5px;overflow:auto}
+.studioStrip strong{flex:1;color:var(--a);font-size:13px}
+.studioStrip button,.precise{font-size:12px;min-height:34px;padding:4px 7px;white-space:nowrap}
+section input[type=range][data-precise]{min-width:44px;flex:1;width:0}
+#exactValue input{display:block;width:100%;padding:12px;font-size:18px;background:#292730;color:white;margin:12px 0}

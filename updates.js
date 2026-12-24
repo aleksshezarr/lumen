@@ -3,7 +3,7 @@ function offer(){
  if(!reg.waiting)return
  versionLabel.textContent='Новая версия готова. Сохраните результат перед перезапуском.'
  check.textContent='Обновить и перезапустить'
- $('#release').textContent='1.2 ↑'
+ $('#release').textContent='1.3 ↑'
 }
 function watch(){
  const worker=reg.installing
@@ -22,7 +22,7 @@ check.onclick=async()=>{
  }
  try{
  versionLabel.textContent='Проверяем…';await reg.update()
- versionLabel.textContent=reg.installing?'Загружаем обновление…':'Установлена актуальная версия 1.2'
+ versionLabel.textContent=reg.installing?'Загружаем обновление…':'Установлена актуальная версия 1.3'
  offer()
  }catch{versionLabel.textContent='Проверка не удалась. Проверьте интернет.'}
 }

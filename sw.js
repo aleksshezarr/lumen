@@ -1,5 +1,5 @@
-const key='lumen-studio-1.2.0'
-const assets=["./editor.css","./core.js","./objects.js","./selection.js","./brushes.js","./color.js","./editor.js","./navigation.js","./output.js","./projects.js","./updates.js",'./index.html','./manifest.json','./icon180.png','./icon192.png','./icon512.png']
+const key='lumen-studio-1.3.0'
+const assets=["./workspace.js","./editor.css","./core.js","./objects.js","./selection.js","./brushes.js","./color.js","./editor.js","./navigation.js","./output.js","./projects.js","./updates.js",'./index.html','./manifest.json','./icon180.png','./icon192.png','./icon512.png']
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(assets.map(x=>new Request(x,{cache:'reload'}))))))
 self.addEventListener('message',e=>{if(e.data==='activate')e.waitUntil(self.skipWaiting())})
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
