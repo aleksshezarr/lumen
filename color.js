@@ -137,10 +137,38 @@ function colorPanel(n,row,l){
  }
  if(mode===12){
  const looks=savedLooks()
+ const collection=[
+ ['Рассвет',{temp:25,light:12,shadows:18,highlights:-24,sat:9}],
+ ['Янтарь',{temp:38,contrast:17,sat:-15,vignette:24,curves:{b:[3,46,116,180,247]}}],
+ ['Север',{temp:-24,tint:5,contrast:10,sat:-22,highlights:-18}],
+ ['Лес',{temp:-7,shadows:16,contrast:18,hsl:{2:[-9,26,-12],3:[-12,14,-9]},vignette:20}],
+ ['Лагуна',{temp:-12,sat:20,contrast:12,hsl:{4:[-12,18,7],5:[-16,11,4]}}],
+ ['Пастель',{light:18,sat:-23,contrast:-15,tint:8,shadows:15}],
+ ['Кино',{contrast:16,sat:-13,curves:{r:[0,51,130,211,255],b:[21,84,129,180,240]},vignette:22}],
+ ['Ретро 80',{grain:32,temp:15,tint:12,sat:-16,curves:{rgb:[24,74,134,191,240]}}],
+ ['Неон',{contrast:29,tint:23,temp:-21,sat:32,shadows:-12,vignette:30}],
+ ['Серебро',{sat:-100,contrast:9,shadows:20,grain:11,highlights:-12}],
+ ['Нуар',{sat:-100,contrast:40,shadows:-18,grain:23,vignette:42}],
+ ['Сепия',{sat:-100,curves:{r:[18,89,154,216,255],g:[8,69,136,195,249],b:[0,49,98,155,213]}}]
+ ]
  const apply=fx=>{mark();Object.assign(l,neutral,fx)}
  btn(n,'Оригинал',()=>apply({}))
  btn(n,'Плёнка',()=>apply({contrast:12,sat:-16,temp:14,grain:22,shadows:18,highlights:-19,vignette:19}))
  btn(n,'Ч/б',()=>apply({sat:-100,contrast:20,sharp:12}))
+ const gallery=document.createElement('div');gallery.className='lookGallery';panel.append(gallery)
+ const sourceImage=l.adjustment?c:l.a
+ const tile=surface(108,72),ctx=tile.getContext('2d')
+ const scale=Math.max(108/sourceImage.width,72/sourceImage.height)
+ const w=sourceImage.width*scale,h=sourceImage.height*scale
+ ctx.drawImage(sourceImage,(108-w)/2,(72-h)/2,w,h)
+ const base=ctx.getImageData(0,0,108,72)
+ for(const [name,fx] of collection){
+ const button=document.createElement('button'),thumb=surface(108,72)
+ const frame=new ImageData(new Uint8ClampedArray(base.data),108,72)
+ applyGrade(frame.data,108,72,fx)
+ thumb.getContext('2d').putImageData(frame,0,0)
+ button.append(thumb,name);button.onclick=()=>{apply(fx);ui();draw()};gallery.append(button)
+ }
  const p=row(),input=document.createElement('input');input.type='text';input.placeholder='Название пресета';input.maxLength=36;p.append(input)
  btn(p,'Сохранить',()=>{
  const name=input.value.trim()

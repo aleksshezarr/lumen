@@ -39,7 +39,39 @@ function impression(b,r,random){
  if(hardness<100)halo(r,1,false)
  else{b.fillStyle=paint;b.beginPath();b.arc(0,0,r,0,Math.PI*2);b.fill()}
  }else if(tip==='light')halo(r,.65,true)
- else if(tip==='spark'){
+ else if(tip==='pen'){
+ b.rotate(-.65);b.scale(1,.12+hardness*.0015);halo(r,1,false)
+ }else if(tip==='dry'){
+ b.rotate(-.4);b.fillStyle=paint
+ for(let i=0;i<24;i++){
+ const y=Math.sin(i*239.11)*.92
+ b.globalAlpha=ink*(.15+random()*.85)
+ b.fillRect(-r*.22,y*r,r*.44,Math.max(.45,r*(.018+hardness*.00032)))
+ }
+ }else if(tip==='spray'||tip==='chalk'){
+ const fine=tip==='spray'
+ b.fillStyle=paint
+ for(let i=0;i<(fine?48:74);i++){
+ const a=random()*Math.PI*2,d=r*random()**(1-hardness*.005)
+ const size=Math.max(.45,r*(fine?.009:.035)*(.4+random()))
+ b.globalAlpha=ink*(.2+.8*random())
+ b.beginPath();b.arc(d*Math.cos(a),d*Math.sin(a),size,0,Math.PI*2);b.fill()
+ }
+ }else if(tip==='bokeh'){
+ const rad=r*(.23+.44*random())
+ b.translate((random()-.5)*r,(random()-.5)*r)
+ b.beginPath();b.arc(0,0,rad,0,Math.PI*2)
+ b.fillStyle=b.strokeStyle=paint;b.globalAlpha=ink*.35;b.fill()
+ b.globalAlpha=ink*(.25+.007*hardness);b.lineWidth=Math.max(.6,rad*.055);b.stroke()
+ }else if(tip==='star'){
+ b.rotate(random()*.6-.3);halo(r,.36,true)
+ b.globalAlpha=ink;b.fillStyle=paint;b.beginPath()
+ for(let i=0;i<8;i++){
+ const a=i*Math.PI/4,d=i%2?r*(.08+.0015*hardness):r
+ b.lineTo(d*Math.cos(a),d*Math.sin(a))
+ }
+ b.closePath();b.fill();halo(r*.26,1,true)
+ }else if(tip==='spark'){
  for(let i=0;i<7;i++){
  const angle=random()*6.283,dist=r*Math.sqrt(random())*.9,size=Math.max(.9,r*(.018+.08*random()**3))
  b.save();b.translate(Math.cos(angle)*dist,Math.sin(angle)*dist)
@@ -75,7 +107,7 @@ function brushPanel(n,row){
  ;({tip,paint,paintSize,ink,spacing,hardness}=o)
  }else{
  tip=id
- ;[paintSize,ink,spacing,hardness,paint]=({round:[22,1,16,100,paint],smoke:[110,.75,28,40,'#dce2ef'],fog:[150,.6,25,10,'#e5eafa'],spark:[82,1,42,65,'#ffac47'],light:[104,.6,24,10,'#ffcc84']})[id]
+ ;[paintSize,ink,spacing,hardness,paint]=({round:[22,1,16,100,paint],smoke:[110,.75,28,40,'#dce2ef'],fog:[150,.6,25,10,'#e5eafa'],spark:[82,1,42,65,'#ffac47'],light:[104,.6,24,10,'#ffcc84'],pen:[20,1,5,95,paint],chalk:[30,.62,15,55,paint],dry:[45,.8,7,76,paint],spray:[80,.65,18,35,paint],bokeh:[98,.48,75,60,'#ffd49e'],star:[44,.95,110,70,'#ffe8ad']})[id]
  }
  ui()
  })

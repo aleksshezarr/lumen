@@ -403,5 +403,5 @@ function toolsUI(n,row,slider,l){
  }
 }
 let paintSize=22
-const tips={round:'Круглая',smoke:'Дым',fog:'Туман',spark:'Искры',light:'Свет'}
+const tips={round:'Круглая',smoke:'Дым',fog:'Туман',spark:'Искры',light:'Свет',pen:'Перо',chalk:'Мел',dry:'Сухая кисть',spray:'Аэрозоль',bokeh:'Боке',star:'Звёзды'}
 let tip='round',hardness=100,spacing=16,stampCache=null
