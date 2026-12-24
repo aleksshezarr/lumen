@@ -66,7 +66,7 @@ function reduceNoise(d,w,h,level){
  const k=(row*w+x+a)*4
  if(!ring[k+3])continue
  const dist=Math.abs(ring[k]-d[j])+Math.abs(ring[k+1]-d[j+1])+Math.abs(ring[k+2]-d[j+2])
- const weight=Math.max(0,1-dist/(30+level))
+ const weight=Math.max(0,1-dist/(30+level))*(a===0||row===(y-1)%3?1:.7071)
  n+=weight;r+=ring[k]*weight;g+=ring[k+1]*weight;b+=ring[k+2]*weight
  }
  if(n){d[j]+=(r/n-d[j])*level/100;d[j+1]+=(g/n-d[j+1])*level/100;d[j+2]+=(b/n-d[j+2])*level/100}
@@ -89,6 +89,9 @@ function histogram(){
  b.drawImage(c,0,0,w,h)
  const bins=histData(b.getImageData(0,0,w,h).data)[histogramChannel],peak=Math.max(1,...bins)
  sample.width=0
+ const stats=$('#histStats')
+ const total=bins.reduce((a,b)=>a+b,0)||1
+ if(stats)stats.textContent='Среднее '+Math.round(bins.reduce((a,b,i)=>a+b*i,0)/total)+' · 0: '+(100*bins[0]/total).toFixed(1)+'% · 255: '+(100*bins[255]/total).toFixed(1)+'% (выборка)'
  const path=Array.from(bins,(v,i)=>i+','+(100-98*Math.sqrt(v/peak))).join(' ')
  const color=['#ddf2e4','#ff797c','#81df99','#8fbaff'][histogramChannel]
  graph.innerHTML='<svg width="100%" height="100%" viewBox="0 0 256 100" preserveAspectRatio="none"><polygon points="0,100 '+path+' 256,100" fill="'+color+'"/></svg>'
@@ -204,6 +207,6 @@ function proUI(n,row,l,slider){
  }else{
  hint('Тени слева · света справа · весь холст')
  choose(n,['Яркость','Красный','Зелёный','Синий'],String(histogramChannel),v=>{histogramChannel=+v;histogram()})
- const graph=document.createElement('div');graph.id='histogram';panel.append(graph);histogram()
+ const graph=document.createElement('div');graph.id='histogram';const stats=document.createElement('small');stats.id='histStats';panel.append(graph,stats);histogram()
  }
 }

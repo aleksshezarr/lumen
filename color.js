@@ -41,15 +41,19 @@ function finishPixels(d,w,h,l){
  }):null
  if(!maps&&!bandsTable&&!shadows&&!highlights&&!sharp&&!grain&&!vignette)return
  let seed=937
- const original=sharp?new Uint8ClampedArray(d):null
+ const original=sharp?new Uint8ClampedArray(w*8):null
  for(let y=0,j=0;y<h;y++){
+ const offset=(y%2)*w*4
+ if(sharp)original.set(d.subarray(j,j+w*4),offset)
  const dy=((y+.5)*2/h-1)**2
  for(let x=0;x<w;x++,j+=4){
  if(!d[j+3])continue
  if(sharp&&x&&y&&x<w-1&&y<h-1){
  for(let i=j;i<j+3;i++){
- const avg=(original[i-4]+original[i+4]+original[i-w*4]+original[i+w*4])*.25
- d[i]+=sharp*.018*(original[i]-avg)
+ const k=offset+i-y*w*4
+ const avg=(original[k-4]+original[k+4]+original[w*4-offset+i-y*w*4]+d[i+w*4])*.25
+ const delta=original[k]-avg
+ if(!denoise||Math.abs(delta)>denoise*.045)d[i]+=sharp*.018*delta
  }}
  if(shadows||highlights){
  const v=(.299*d[j]+.587*d[j+1]+.114*d[j+2])/255
@@ -95,6 +99,8 @@ function colorPanel(n,row,l){
  if(mode===4)sliders([['sat','Насыщенность'],['temp','Теплота'],['hue','Оттенок',-180,180]])
  if(mode===11){if(!l.adjustment)n=row();sliders([['sharp','Резкость',0],['denoise','Шумоподавление',0],['grain','Зерно',0],['vignette','Виньетка']])}
  if(mode===9){
+ const presets=row()
+ for(const [title,values] of [['Контраст',[0,48,128,209,255]],['Матовый',[22,73,133,188,241]],['Тени +',[0,88,145,201,255]]])btn(presets,title,()=>{mark(title);l.curves={...l.curves,[channel]:values}})
  choose(n,{rgb:'RGB',r:'Красный',g:'Зелёный',b:'Синий'},channel,v=>{channel=v;ui()})
  btn(n,'Сброс канала',()=>{mark();const next={...l.curves};delete next[channel];l.curves=next})
  const graph=document.createElement('div');graph.className='curve';panel.append(graph)
@@ -119,6 +125,8 @@ function colorPanel(n,row,l){
  plot();$('#info').textContent='Тяните одну из пяти точек вверх или вниз'
  }
  if(mode===10){
+ btn(row(),'Оставить выбранный цвет',()=>{mark('Акцент цвета');l.hsl=Object.fromEntries(Array.from({length:8},(_,i)=>[i,i===+band?[0,0,0]:[0,-100,0]]))})
+ btn(n,'Сброс HSL',()=>{mark('Сброс HSL');l.hsl={}})
  choose(n,bands,String(band),v=>{band=+v;ui()})
  btn(n,'Сброс цвета',()=>{mark();const next={...l.hsl};delete next[band];l.hsl=next})
  ;['Оттенок','Насыщенность','Светлота'].forEach((name,i)=>{

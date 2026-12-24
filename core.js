@@ -7,7 +7,7 @@ const unique=new Set(layers.map(l=>l.a));let total=0
 for(let i=past.length-1;i>=0;i--){
  for(const l of past[i][1])if(!unique.has(l.a)){unique.add(l.a);total+=l.a.width*l.a.height*4}
  for(const bits of [past[i][3]?.area,...(past[i][3]?.slots||[]).map(x=>x.bits),...past[i][1].map(l=>l.areaMask?.bits)])if(bits&&!unique.has(bits)){total+=bits.byteLength;unique.add(bits)}
- if(total>48000000&&i<past.length-1){past.splice(0,i+1);break}
+ if(total>(navigator.deviceMemory<=4?24000000:48000000)&&i<past.length-1){past.splice(0,i+1);break}
 };future=[];buttons()}
 function load(s){picking=null;selection=[];source=null;selecting=true;[idx,layers,historyTitle]=s;restoreMemory(s[3]);if(c.width!==s[4]||c.height!==s[5]){c.width=s[4];c.height=s[5];resetCrop();resetView()}ui();draw();buttons()}
 function back(){future.push(state());load(past.pop())}
@@ -23,7 +23,7 @@ if(!layers.length){c.width=a.width;c.height=a.height;c.hidden=bar.hidden=false;$
 idx=layers.length;layers.push({a,id:++seq,x:c.width/2,y:c.height/2,z:Math.min(c.width/a.width,c.height/a.height)*100,angle:0,opacity:100,light:0,contrast:0,sat:0,temp:0,hue:0,strokes:[]});mode=0;if(layers.length===1)folded=true;ui();draw()
 }catch(e){alert('Не удалось открыть фото. Попробуйте JPEG или PNG.')}finally{file.disabled=false;URL.revokeObjectURL(src)}}
 const tmp=document.createElement('canvas'),t=tmp.getContext('2d')
-const blends={'source-over':'Обычный',multiply:'Умножение',screen:'Экран',overlay:'Перекрытие','soft-light':'Мягкий свет',darken:'Затемнение',lighten:'Осветление',difference:'Разница',color:'Цветность'}
+const blends={'source-over':'Обычный',multiply:'Умножение',screen:'Экран',overlay:'Перекрытие','soft-light':'Мягкий свет',darken:'Затемнение',lighten:'Осветление',difference:'Разница',color:'Цветность',hue:'Тон',saturation:'Насыщенность',luminosity:'Яркость',exclusion:'Исключение','color-dodge':'Осветление основы','color-burn':'Затемнение основы','hard-light':'Жёсткий свет'}
 let paint='#b4ff94',erase=false,heal=false,source=null,selecting=true,stroke=null,selection=[],clip=null,selLayer,shape='free',ink=1,soft=false
 const guide=$('#guide'),pen=guide.getContext('2d')
 function surface(w,h){

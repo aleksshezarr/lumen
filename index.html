@@ -8,13 +8,13 @@
 <nav>Размер<select id=exportSize><option value=4096>Исходный</option><option value=2048>До 2048</option><option value=1080>До 1080</option></select></nav>
 <small id=outputSize></small><nav>Качество<input type=range min=10 max=100 id=quality value=94><span id=percent>94%</span></nav>
 <small>Качество для JPEG и WebP. PNG без потерь. В JPEG прозрачный фон станет белым.</small>
-<nav><button class=on onclick="save('png')">PNG</button><button onclick="save('jpeg')">JPEG</button><button onclick="save('webp')">WebP</button></nav><p id=link></p></dialog>
+<nav><button class=on onclick="save('png')">PNG</button><button onclick="save('jpeg')">JPEG</button><button onclick="save('webp')">WebP</button></nav><p id=link></p><details id=batch><summary>Пакетная обработка</summary><small>Применить цветовые настройки активного слоя к нескольким фото. Размер и качество указаны выше. Результат — JPEG на белом фоне.</small><label>Выбрать фото<input type=file multiple accept="image/*" id=batchFiles></label><button id=stopBatch hidden>Остановить</button><small id=batchStatus role=status></small><div id=batchList></div></details></dialog>
 <dialog id=quickBox aria-labelledby=quickTitle>
 <div class=quickTop><strong id=quickTitle>Инструменты</strong><button id=quickExit>Закрыть</button></div>
 <div id=sections><button>Все</button><button>Избранное</button><button>Недавние</button></div><input type=search id=toolSearch placeholder="Найти инструмент" aria-label="Найти инструмент"><div id=dockLine hidden></div><small id=quickHelp role=status></small><div id=quickGrid></div>
 <div class=quickBottom><button id=quickEdit>Настроить избранное</button><button id=quickReset hidden>По умолчанию</button></div>
 </dialog>
-<dialog id=exactValue><form><b>Точное значение</b><small></small><input type=number required inputmode=decimal aria-label="Значение"><button type=button onclick="this.closest('dialog').close()">Отмена</button> <button class=on>Применить</button></form></dialog><dialog id=settings><b>ЛЮМЕН · 1.3</b><details id=studioPrefs><summary>Рабочее пространство</summary><label>Высота<select><option value="normal">Обычная</option><option value="small">Компактная</option><option value="large">Увеличенная</option></select></label><label>Слои<select><option value="right">Справа</option><option value="left">Слева</option></select></label><label>Кнопки<select><option value="off">Без кнопок</option><option value="stars">Избранное</option><option value="recent">Недавние</option></select></label><label>Подсказки<select><option value="off">Выкл.</option><option value="on">Вкл.</option></select></label><small>Можно вывести две быстрые кнопки над настройками.</small><button>Сбросить настройки панели</button></details><div class=projectMenu>
+<dialog id=exactValue><form><b>Точное значение</b><small></small><input type=number required inputmode=decimal aria-label="Значение"><button type=button onclick="this.closest('dialog').close()">Отмена</button> <button class=on>Применить</button></form></dialog><dialog id=settings><b>ЛЮМЕН · 1.4</b><details id=studioPrefs><summary>Рабочее пространство</summary><label>Высота<select><option value="normal">Обычная</option><option value="small">Компактная</option><option value="large">Увеличенная</option></select></label><label>Слои<select><option value="right">Справа</option><option value="left">Слева</option></select></label><label>Кнопки<select><option value="off">Без кнопок</option><option value="stars">Избранное</option><option value="recent">Недавние</option></select></label><label>Подсказки<select><option value="off">Выкл.</option><option value="on">Вкл.</option></select></label><small>Можно вывести две быстрые кнопки над настройками.</small><button>Сбросить настройки панели</button></details><div class=projectMenu>
 <button id=openPhoto class=on>Открыть новое фото</button>
 <input hidden id=menuPhoto type=file accept="image/*">
 <button id=openBlank>Создать пустой холст</button>
@@ -23,7 +23,7 @@
 </div><p id=version>Проверка обновлений доступна онлайн.</p>
 <nav>Импорт<select id=importSize><option value=2048>До 2048 px</option><option value=4096>До 4096 px</option></select></nav><small>Для новых фото. 4096 требует больше памяти, особенно при работе со слоями.</small><button id=check>Проверить обновления</button>
 <button class=on id=fresh>Мои проекты</button><button id=timeTravel>История</button><button id=saveWork>Сохранить .lumen</button>
-<a hidden id=workLink></a><details><summary>Что нового в 1.3</summary>Настройте рабочее пространство в меню «Файл». Кнопка № — точный ввод.</details><details><summary>Что нового в 1.2</summary>Нажмите ★ для доступа ко всем инструментам и недавним действиям. Меню «Файл» открывает проекты и настройки.</details><details><summary>Что нового в 1.1</summary>Сохраняйте выделения и слои в «Объектах». Нажмите «Выбрать слои» для объединения. Маску области можно зафиксировать на холсте.</details>
+<a hidden id=workLink></a><details><summary>Что нового в 1.4</summary>Пакетный экспорт, пресеты кривых, цветовой акцент, новые режимы наложения и сила лечения.</details><details><summary>Что нового в 1.3</summary>Настройте рабочее пространство в меню «Файл». Кнопка № — точный ввод.</details><details><summary>Что нового в 1.2</summary>Нажмите ★ для доступа ко всем инструментам и недавним действиям. Меню «Файл» открывает проекты и настройки.</details><details><summary>Что нового в 1.1</summary>Сохраняйте выделения и слои в «Объектах». Нажмите «Выбрать слои» для объединения. Маску области можно зафиксировать на холсте.</details>
 <button class=on onclick="settingsDialog.close()">Готово</button></dialog>
 <dialog id=aiProgress><b>Выделение · MediaPipe</b><p>Загружаем модель и обрабатываем фото на устройстве…</p><button onclick="this.closest('dialog').close()">Отменить</button></dialog><dialog id=warpBox><b>Перспектива и изгиб</b>
 <canvas id=warpPreview></canvas>
@@ -52,4 +52,5 @@
 <script src="workspace.js"></script>
 <script src="output.js"></script>
 <script src="projects.js"></script>
+<script src="batch.js"></script>
 <script src="updates.js"></script></html>

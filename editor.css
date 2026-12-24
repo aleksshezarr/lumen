@@ -203,3 +203,9 @@ body[data-size=large] section:not(.drawer){max-height:46dvh}
 .studioStrip button,.precise{font-size:12px;min-height:34px;padding:4px 7px;white-space:nowrap}
 section input[type=range][data-precise]{min-width:44px;flex:1;width:0}
 #exactValue input{display:block;width:100%;padding:12px;font-size:18px;background:#292730;color:white;margin:12px 0}
+
+#batch summary,#batch label,#batchList a{display:block;padding:10px;color:var(--a);overflow-wrap:anywhere;cursor:pointer}
+#batch input{display:block;max-width:100%;margin-top:6px}
+#batchList{max-height:24dvh;overflow:auto}
+dialog:has(#batch){max-height:92dvh;overflow:auto}
+@media(max-width:390px){section nav:not(.tabs){flex-wrap:wrap}section nav select{max-width:100%}.studioStrip strong{font-size:12px}}

@@ -1,3 +1,4 @@
+let healPower=100
 
 function cloudStamp(kind,color,hard){
  const key=kind+color+hard
@@ -138,7 +139,7 @@ function dab(s,p){
  const delta=[0,0,0];let count=0
  for(let i=0;i<base.length;i+=4)if(patch[i+3]&&base[i+3]){for(let j=0;j<3;j++)delta[j]+=base[i+j]-patch[i+j];count++}
  for(let i=0;i<w*h;i++){
- const f=Math.min(1,Math.max(0,(1-Math.hypot(x+i%w-p.x,y+Math.floor(i/w)-p.y)/r)*2))*patch[i*4+3]/255
+ const f=healPower/100*Math.min(1,Math.max(0,(1-Math.hypot(x+i%w-p.x,y+Math.floor(i/w)-p.y)/r)*2))*patch[i*4+3]/255
  if(f)for(let j=0;j<3;j++){let k=i*4+j;out.data[k]=out.data[k]*(1-f)+(patch[k]+delta[j]/Math.max(1,count))*f}
  }
  b.putImageData(out,x,y)

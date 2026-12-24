@@ -276,6 +276,7 @@ function renderAreaBox(){
  },false,!area||slots.length>=6)
  if(!area)return
  const r=row()
+ act(r,'Чёткая маска',()=>{replaceArea(area.map(v=>v>=128?255:0),'Чёткая маска');resetTemp()},false,locked)
  act(r,'Инверсия',()=>{replaceArea(area.map(v=>255-v),'Инверсия');resetTemp()},false,locked)
  act(r,'Снять выделение',clearArea,false,locked)
  const copy=row()
@@ -396,6 +397,7 @@ function toolsUI(n,row,slider,l){
  hint(selecting?'Коснитесь образца на фото':'Проведите по участку для замены')
  btn(n,'Штамп',()=>heal=false,!heal)
  btn(n,'Лечение',()=>heal=true,heal)
+ if(heal)choose(row(),{'25':'Лечение 25%','50':'Лечение 50%','75':'Лечение 75%','100':'Лечение 100%'},String(healPower),v=>healPower=+v)
  btn(n,'Образец',()=>{source=null;selecting=true},selecting)
  slider('Размер',null,3,110)
  }
